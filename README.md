@@ -53,17 +53,17 @@ The club's activities and student projects span six primary verticals:
 
 ## ✨ Key Features of the Platform
 
-- **⚡ Biopunk Cyber Aesthetic**: Custom dark theme featuring bioluminescent cyan (`#00C8FF`) and emerald (`#00E676`) accents with frosted glassmorphic card surfaces.
-- **🧬 Interactive Particle Canvas**: Custom HTML5 Canvas particle field on the hero section that smoothly reacts to cursor interaction.
-- **🏃 Featured Events Gallery**: Media showcase and photo gallery highlighting campus initiatives including the annual *Run Riot '26* marathon.
-- **🃏 Sticky Stacking FAQ Cards**: Interactive stacked card deck in the FAQ section powered by CSS sticky positioning and Framer Motion entrance animations.
+- **🎨 Soft Neo-Brutalist UI (Clinical Mint & Bio-Lavender)**: Light clinical-mint canvas (`#F3FAF7`) with crisp white cards (`#FFFFFF`), `2px solid #141414` borders, unblurred offset drop shadows (`4px 4px 0px #141414`), tactile sticker hover/active states, and pop accents (`#2EE59D` Mint, `#C4B5FD` Lavender, `#60A5FA` Sky).
+- **🧲 Interactive Magnetic Polka-Dot Grid**: Global HTML5 Canvas background (`InteractiveDotGrid.jsx`) that repels and color-highlights dots around the cursor while respecting `prefers-reduced-motion`.
+- **🏃 Featured Events Gallery**: Swipeable single-event carousel with card arrow controls, photo thumbnails, and a fullscreen gallery lightbox.
+- **❓ Interactive FAQ Accordion**: Clean 2-column split FAQ section with smooth Framer Motion expand/collapse transitions and a mobile-friendly bottom inquiry prompt.
+- **🎓 Faculty Coordinators Page (`/faculty`)**: Sequential showcase of the club's faculty coordinators (*Dr. Adarsh Patel* and *Dr. Abha Shrivastava*) with portraits, quotes, bios, and focus tags.
+- **🛠️ Technical Projects Showcase (`/projects`)**: Filterable, searchable registry of club builds with summary metric cards, category pills, and a detailed Problem/Solution modal.
 - **👥 Multi-Tenure Team Architecture (`/team`)**:
-  - **Desktop Flowchart**: Dynamic Eraser-style organizational hierarchy diagram connecting the Executive Directorate, Department Leads, and Core Members.
-  - **Mobile Cards View**: Clean card layout grouped by department with quick-filter pills for seamless mobile browsing.
-  - **Member Modal**: Detailed modal popup with member profiles, roles, quotes, and social links.
-  - **Real-Time Search**: Instant filtering across members, roles, departments, batches, and academic branches.
-- **📊 Google Sheets / Drive Live Sync**: Fetches team rosters dynamically across tenures via a Google Apps Script Web App, with local fallback data if offline.
-- **📬 Health & Wellness Inquiry Desk**: Interactive contact form for student inquiries regarding club activities, wellness initiatives, and events.
+  - **Cards / Tree View Toggle**: Defaults to a responsive department-grouped **Cards** view with filter pills, with a one-click switch to the Eraser-style **Tree** hierarchy diagram.
+  - **Two-Tone Member Modal**: Split header/body modal with overlapping circular avatar, quote, academic badges, and social links.
+  - **Real-Time Search & Google Sheets Sync**: Instant filtering across members, roles, departments, batches, and branches, synced via Google Apps Script with local fallback data.
+- **📬 Inquiry & Alumni Update Desk**: Specific subject routing (including *Project Submission* and *Alumni Status & Team Data Update* with graduation year/current role fields) and one-tap **Open Gmail (New Tab)** via Google AccountChooser or **Open Email App** (`mailto:`) for desktop, Android, and iOS.
 
 ---
 
@@ -76,7 +76,7 @@ The club's activities and student projects span six primary verticals:
 - **Motion & Animations**: [Framer Motion](https://www.framer.com/motion/)
 - **Iconography**: [Lucide React](https://lucide.dev/)
 - **Data Integration**: Google Apps Script Web App (syncing multi-tenure Google Sheets from Drive)
-- **Typography**: [Orbitron](https://fonts.google.com/specimen/Orbitron) & [Space Grotesk](https://fonts.google.com/specimen/Space+Grotesk)
+- **Typography**: [Plus Jakarta Sans](https://fonts.google.com/specimen/Plus+Jakarta+Sans) & [Inter](https://fonts.google.com/specimen/Inter) (`tabular-nums` for metrics)
 
 ---
 
@@ -155,21 +155,27 @@ Health-O-Tech-Webiste/
 │       └── run-riot-26/        # Marathon event photo assets
 ├── src/
 │   ├── components/             # Reusable UI components
+│   │   ├── faculty/            # Faculty coordinator profile card (FacultyProfile.jsx)
 │   │   ├── home/               # Home sections (Hero, About, Domains, Events, Milestones, FAQ, Join)
+│   │   ├── projects/           # Projects page components (ProjectCard, ProjectModal)
 │   │   ├── team/               # Team page components (EraserHierarchyChart, MemberCard, MemberModal)
-│   │   ├── ui/                 # Shared UI elements (Icons.jsx)
+│   │   ├── ui/                 # Shared UI elements (Icons.jsx, InteractiveDotGrid.jsx)
 │   │   ├── Footer.jsx          # Site footer
 │   │   ├── Navbar.jsx          # Top navigation bar
 │   │   └── ScrollToTop.jsx     # Floating back-to-top button
 │   ├── lib/
+│   │   ├── facultyData.js      # Faculty coordinators registry
+│   │   ├── projectsData.js     # Technical team projects registry & category metadata
 │   │   ├── teamData.js         # Team data fetching, caching, and fallback data
 │   │   └── utils.js            # Shared utility functions
 │   ├── pages/                  # Page route components
-│   │   ├── Home.jsx            # Main landing page
-│   │   ├── Team.jsx            # Team hierarchy & roster page
+│   │   ├── Faculty.jsx         # Faculty coordinators page (/faculty)
+│   │   ├── Home.jsx            # Main landing page (/)
+│   │   ├── Project.jsx         # Technical projects page (/projects)
+│   │   ├── Team.jsx            # Team cards & hierarchy page (/team)
 │   │   └── NotFound.jsx        # 404 error page
 │   ├── App.jsx                 # Route configurations and layout wrapper
-│   ├── index.css               # Design tokens, theme colors, circuit background
+│   ├── neobrutalism.css        # Soft Neo-Brutalist design tokens, primitives, and utilities
 │   └── main.jsx                # Application entry point
 ├── .env.example                # Sample environment file
 ├── .gitignore                  # Git ignore rules
