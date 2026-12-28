@@ -1,0 +1,194 @@
+@import "tailwindcss";
+
+@layer base {
+  :root, html, body {
+    /* Soft Neo-Brutalist Palette: Option 1 — Clinical Mint & Bio-Lavender */
+    --bg: #F3FAF7;
+    --surface: #FFFFFF;
+    --surface-alt: #E4F5EE;
+    --surface-card: #FFFFFF;
+    --ink: #141414;
+    --text: #141414;
+    --text-muted: #4A5550;
+
+    /* Pop Accents */
+    --accent: #2EE59D;
+    --accent-mint: #2EE59D;
+    --accent-lavender: #C4B5FD;
+    --accent-sky: #60A5FA;
+    --accent-amber: #FDE047;
+    --accent-rose: #FDA4AF;
+
+    /* Legacy Aliases for Seamless Token Compatibility */
+    --accent-cyan: #60A5FA;
+    --accent-green: #2EE59D;
+    --accent-purple: #C4B5FD;
+
+    /* Hard Borders & Offset Drop Shadows */
+    --border: #141414;
+    --border-accent: #141414;
+    --shadow-hard: 4px 4px 0px #141414;
+    --shadow-hard-sm: 2px 2px 0px #141414;
+    --shadow-hard-lg: 6px 6px 0px #141414;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+}
+
+/* Typography Utilities */
+.font-display,
+.font-orbitron {
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.font-sans-body,
+.font-space {
+  font-family: 'Inter', 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Base Canvas Background (Interactive dot grid canvas renders on top) */
+.polka-bg,
+.circuit-bg {
+  background-color: var(--bg);
+}
+
+/* ========================================================================= */
+/* SOFT NEO-BRUTALIST COMPONENT PRIMITIVES                                   */
+/* ========================================================================= */
+
+.nb-card {
+  background-color: var(--surface-card);
+  border: 2px solid #141414;
+  border-radius: 16px;
+  box-shadow: 4px 4px 0px #141414;
+}
+
+.nb-card-sm {
+  background-color: var(--surface-card);
+  border: 2px solid #141414;
+  border-radius: 12px;
+  box-shadow: 4px 4px 0px #141414;
+}
+
+.nb-pill {
+  border: 2px solid #141414;
+  border-radius: 9999px;
+  box-shadow: 4px 4px 0px #141414;
+}
+
+.nb-badge {
+  border: 2px solid #141414;
+  border-radius: 9999px;
+  box-shadow: 2px 2px 0px #141414;
+}
+
+.nb-icon-circle {
+  border: 2px solid #141414;
+  border-radius: 9999px;
+  box-shadow: 2px 2px 0px #141414;
+}
+
+/* Tactile Sticker Interaction (Hover & Active States) */
+.nb-interactive {
+  transition:
+    transform 150ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 150ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.nb-interactive:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px #141414;
+}
+
+.nb-interactive:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0px 0px 0px #141414;
+}
+
+/* Subtle Sticker Interaction for Small Badges / Chips */
+.nb-interactive-sm {
+  transition:
+    transform 140ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 140ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 140ms ease;
+}
+
+.nb-interactive-sm:hover {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0px #141414;
+}
+
+.nb-interactive-sm:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0px 0px 0px #141414;
+}
+
+/* Neo-Brutalist Form Input */
+.nb-input {
+  background-color: #FFFFFF;
+  color: #141414;
+  border: 2px solid #141414;
+  border-radius: 12px;
+  box-shadow: 3px 3px 0px #141414;
+  transition:
+    transform 150ms ease,
+    box-shadow 150ms ease,
+    background-color 150ms ease;
+}
+
+.nb-input::placeholder {
+  color: #6B7772;
+}
+
+.nb-input:focus {
+  outline: none;
+  background-color: #FFFFFF;
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0px #141414;
+}
+
+/* Custom Neo-Brutalist Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+  border-left: 2px solid #141414;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accent-mint);
+  border: 2px solid #141414;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-lavender);
+}

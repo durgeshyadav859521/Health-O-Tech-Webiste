@@ -51,3 +51,6 @@ src/components/home/ProjectsSection.jsx
 src/components/home/BioTelemetryBar.jsx
 src/components/home/StatsBar.jsx
 
+# Legacy dark theme CSS (kept locally, untracked)
+src/index.css
+
