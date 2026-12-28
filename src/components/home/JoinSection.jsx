@@ -1,25 +1,52 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { 
   Users, 
-  Send, 
   CheckCircle2, 
   HeartPulse,
   Check,
-  ChevronDown
+  ChevronDown,
+  Mail
 } from 'lucide-react';
 import { InstagramIcon } from '../ui/Icons';
 
+const SUBJECT_OPTIONS = [
+  { value: 'club-info', label: 'Club Information & Membership' },
+  { value: 'project-submission', label: 'Project Submission / Technical Showcase' },
+  { value: 'project-query', label: 'Project Query & Technical Collaboration' },
+  { value: 'events', label: 'Event Related Query' },
+  { value: 'research', label: 'Research Related Query' },
+  { value: 'faculty-mentorship', label: 'Faculty & Academic Mentorship' },
+  { value: 'alumni-update', label: 'Alumni Status & Team Data Update' },
+  { value: 'general', label: 'General Club Inquiry' },
+  { value: 'recruitment', label: 'Recruitment & Team Expansion' },
+];
+
+function getSubjectFromSearch(search) {
+  const param = new URLSearchParams(search).get('subject');
+  return param && SUBJECT_OPTIONS.some((opt) => opt.value === param) ? param : 'club-info';
+}
+
 export default function JoinSection() {
-  const [formData, setFormData] = useState({
+  const location = useLocation();
+  const [prevSearch, setPrevSearch] = useState(location.search);
+  const [formData, setFormData] = useState(() => ({
     name: '',
     email: '',
-    vertical: 'wellness',
+    subject: getSubjectFromSearch(location.search),
+    graduationYear: '',
+    currentStatus: '',
     message: '',
-  });
+  }));
   const [submitted, setSubmitted] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [emailLinks, setEmailLinks] = useState({ gmail: '', mailto: '' });
+
+  if (location.search !== prevSearch) {
+    setPrevSearch(location.search);
+    const nextSubject = getSubjectFromSearch(location.search);
+    setFormData((prev) => ({ ...prev, subject: nextSubject }));
+  }
 
   const benefits = [
     'Access to embedded bio-sensors & IoT development hardware',
@@ -32,14 +59,36 @@ export default function JoinSection() {
     e.preventDefault();
     const trimmedName = formData.name.trim();
     const trimmedEmail = formData.email.trim();
+    const trimmedMessage = formData.message.trim();
+    const trimmedGradYear = formData.graduationYear.trim();
+    const trimmedCurrentStatus = formData.currentStatus.trim();
     if (!trimmedName || !trimmedEmail) return;
 
-    setIsSubmitting(true);
-    setFormData((prev) => ({ ...prev, name: trimmedName, email: trimmedEmail }));
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setSubmitted(true);
-    }, 1000);
+    const selectedSubject =
+      SUBJECT_OPTIONS.find((opt) => opt.value === formData.subject)?.label ||
+      'General Club Inquiry';
+
+    const alumniDetails =
+      formData.subject === 'alumni-update'
+        ? `\nGraduation Year / Batch: ${trimmedGradYear || 'Not specified'}\nCurrent Role / Organization: ${trimmedCurrentStatus || 'Not specified'}`
+        : '';
+
+    const mailSubject = encodeURIComponent(`[Health-O-Tech] ${selectedSubject} — ${trimmedName}`);
+    const mailBody = encodeURIComponent(
+      `Name: ${trimmedName}\nEmail: ${trimmedEmail}\nSubject: ${selectedSubject}${alumniDetails}\n\nMessage:\n${trimmedMessage || '(No additional message provided)'}`
+    );
+    const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=healthotech@vitbhopal.ac.in&su=${mailSubject}&body=${mailBody}`;
+    const gmailUrl = `https://accounts.google.com/AccountChooser?continue=${encodeURIComponent(gmailComposeUrl)}`;
+    const mailtoUrl = `mailto:healthotech@vitbhopal.ac.in?subject=${mailSubject}&body=${mailBody}`;
+
+    setFormData((prev) => ({
+      ...prev,
+      name: trimmedName,
+      email: trimmedEmail,
+      message: trimmedMessage,
+    }));
+    setEmailLinks({ gmail: gmailUrl, mailto: mailtoUrl });
+    setSubmitted(true);
   };
 
   return (
@@ -49,34 +98,30 @@ export default function JoinSection() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-80px" }}
         transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-        className="relative rounded-3xl bg-gradient-to-br from-[#161036] via-[#100C28] to-[#0A071E] border border-[var(--border-accent)] p-8 sm:p-12 lg:p-16 shadow-[0_0_50px_rgba(0,200,255,0.12)] overflow-hidden"
+        className="relative"
       >
-        {/* Ambient Neon Blobs */}
-        <div className="absolute top-0 right-0 w-96 h-96 bg-[var(--accent-cyan)]/15 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-96 h-96 bg-[var(--accent-green)]/10 rounded-full blur-3xl pointer-events-none" />
-
         <div className="relative z-10 max-w-5xl mx-auto">
           
           {/* Header */}
           <div className="text-center flex flex-col items-center mb-12">
-            <h2 className="font-orbitron font-black text-2xl sm:text-4xl md:text-5xl text-white tracking-tight mb-6 leading-tight">
+            <h2 className="font-display font-extrabold text-2xl sm:text-4xl md:text-5xl text-[#141414] tracking-[-0.02em] mb-6 leading-tight">
               READY TO REVOLUTIONIZE <br className="hidden sm:inline" />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--accent-cyan)] via-emerald-300 to-[var(--accent-green)]">
+              <span className="inline-block mt-1 px-3 py-0.5 rounded-2xl bg-[var(--accent-mint)] border-2 border-[#141414] shadow-[4px_4px_0px_#141414]">
                 HEALTHCARE WITH TECHNOLOGY?
               </span>
             </h2>
 
-            <p className="font-space text-[var(--text-muted)] text-sm sm:text-base md:text-lg max-w-2xl mx-auto leading-relaxed mb-8">
+            <p className="font-sans-body text-[var(--text-muted)] font-medium text-sm sm:text-base md:text-lg max-w-2xl mx-auto leading-relaxed mb-8">
               Whether you develop AI diagnostic models, design embedded sensor circuits, conduct clinical data research, or orchestrate high-energy campus events — Health-O-Tech has a place for you.
             </p>
 
             {/* Quick Action Links */}
-            <div className="flex flex-wrap items-center justify-center gap-3.5 mb-12">
+            <div className="flex flex-wrap items-center justify-center gap-3.5 mb-4">
               <a
                 href="https://www.instagram.com/healthtech_vitb/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-[#833AB4] via-[#FD1D1D] to-[#F77737] text-white font-space font-bold text-xs sm:text-sm tracking-wide shadow-[0_0_20px_rgba(253,29,29,0.3)] hover:scale-[1.02] active:scale-95 transition-all"
+                className="inline-flex items-center gap-2 px-5 py-3 nb-pill bg-[var(--accent-lavender)] text-[#141414] font-sans-body font-extrabold text-xs sm:text-sm tracking-tight nb-interactive"
               >
                 <InstagramIcon className="w-4 h-4" />
                 <span>Follow @healthtech_vitb</span>
@@ -84,39 +129,47 @@ export default function JoinSection() {
 
               <Link
                 to="/team"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/5 border border-[var(--border-accent)] text-white font-space font-semibold text-xs sm:text-sm hover:border-[var(--accent-cyan)] hover:bg-[var(--surface-alt)] transition-all"
+                className="inline-flex items-center gap-2 px-5 py-3 nb-pill bg-[var(--accent-sky)] text-[#141414] font-sans-body font-extrabold text-xs sm:text-sm nb-interactive"
               >
-                <Users className="w-4 h-4 text-[var(--accent-cyan)]" />
+                <Users className="w-4 h-4 text-[#141414]" />
                 <span>Team Hierarchy</span>
               </Link>
             </div>
           </div>
 
-          {/* 2-Column: Benefits on Left, Cyber Inquiry Form on Right */}
+          {/* 2-Column: Benefits on Left, Health Inquiry Form on Right */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             
             {/* Left: Benefits */}
             <div className="lg:col-span-5 flex flex-col gap-3">
-              <h3 className="font-orbitron font-bold text-lg text-white mb-2">
-                Why Join <span className="text-[var(--accent-cyan)]">HOT</span>?
+              <h3 className="font-display font-extrabold text-lg text-[#141414] mb-1">
+                Why Join{' '}
+                <span className="px-2 py-0.5 rounded-lg bg-[var(--accent-mint)] border-2 border-[#141414]">
+                  HOT
+                </span>
+                ?
               </h3>
               {benefits.map((b) => (
                 <div
                   key={b}
-                  className="flex items-start gap-3 p-3.5 rounded-xl bg-white/5 border border-white/5 hover:border-[var(--accent-cyan)]/30 transition-colors"
+                  className="flex items-start gap-3 p-3.5 nb-card-sm bg-[var(--bg)]"
                 >
-                  <CheckCircle2 className="w-4 h-4 text-[var(--accent-green)] shrink-0 mt-0.5" />
-                  <span className="font-space text-xs sm:text-sm text-neutral-200 leading-relaxed">{b}</span>
+                  <div className="w-6 h-6 nb-icon-circle bg-[var(--accent-mint)] flex items-center justify-center shrink-0 mt-0.5">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#141414]" />
+                  </div>
+                  <span className="font-sans-body text-xs sm:text-sm font-medium text-[#141414] leading-relaxed">{b}</span>
                 </div>
               ))}
             </div>
 
             {/* Right: Health Inquiry Form */}
-            <div className="lg:col-span-7 p-6 sm:p-7 rounded-2xl bg-[var(--surface-card)] border border-[var(--border-accent)] backdrop-blur-xl shadow-xl">
-              <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-5">
-                <div className="flex items-center gap-2 font-space text-xs text-[var(--accent-cyan)]">
-                  <HeartPulse className="w-4 h-4 text-[var(--accent-green)] animate-pulse" />
-                  <span className="font-mono uppercase tracking-wider font-semibold">Health & Wellness Inquiry Desk</span>
+            <div className="lg:col-span-7 p-6 sm:p-7 nb-card bg-[var(--bg)]">
+              <div className="flex items-center justify-between pb-4 border-b-2 border-[#141414] mb-5">
+                <div className="flex items-center gap-2.5 font-sans-body text-xs text-[#141414]">
+                  <div className="w-7 h-7 nb-icon-circle bg-[var(--accent-mint)] flex items-center justify-center">
+                    <HeartPulse className="w-4 h-4 text-[#141414]" />
+                  </div>
+                  <span className="uppercase tracking-wider font-extrabold">Health & Wellness Inquiry Desk</span>
                 </div>
               </div>
 
@@ -126,33 +179,68 @@ export default function JoinSection() {
                   animate={{ opacity: 1, scale: 1 }}
                   className="py-10 text-center flex flex-col items-center"
                 >
-                  <div className="w-14 h-14 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 text-[var(--accent-green)] flex items-center justify-center mb-4 shadow-[0_0_20px_rgba(0,230,118,0.3)]">
+                  <div className="w-14 h-14 nb-icon-circle bg-[var(--accent-mint)] text-[#141414] flex items-center justify-center mb-4">
                     <Check className="w-7 h-7" />
                   </div>
-                  <h4 className="font-orbitron font-bold text-lg text-white mb-2">
-                    Inquiry Received!
+                  <h4 className="font-display font-extrabold text-lg text-[#141414] mb-2">
+                    Ready to Send Your Inquiry
                   </h4>
-                  <p className="font-space text-xs sm:text-sm text-[var(--text-muted)] max-w-sm mb-6 leading-relaxed">
-                    Thank you, {formData.name}. Our health coordinators will review your inquiry and get in touch with you shortly.
+                  <p className="font-sans-body text-xs sm:text-sm text-[var(--text-muted)] max-w-sm mb-6 leading-relaxed">
+                    Thank you, {formData.name}. Choose how you would like to send your pre-filled message to{' '}
+                    <span className="font-bold text-[#141414]">healthotech@vitbhopal.ac.in</span>:
                   </p>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSubmitted(false);
-                      setFormData({ name: '', email: '', vertical: 'wellness', message: '' });
-                    }}
-                    className="font-space text-xs text-[var(--accent-cyan)] underline hover:text-white transition-colors cursor-pointer"
-                  >
-                    Send another inquiry
-                  </button>
+                  <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 w-full max-w-md mb-5">
+                    <a
+                      href={emailLinks.gmail}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex-1 inline-flex items-center justify-center gap-2 font-sans-body font-extrabold text-xs sm:text-sm px-5 py-3 nb-pill bg-[var(--accent-mint)] text-[#141414] nb-interactive"
+                    >
+                      <Mail className="w-4 h-4 shrink-0" />
+                      <span>Open Gmail (New Tab)</span>
+                    </a>
+                    <a
+                      href={emailLinks.mailto}
+                      className="flex-1 inline-flex items-center justify-center gap-2 font-sans-body font-extrabold text-xs sm:text-sm px-5 py-3 nb-pill bg-[var(--accent-sky)] text-[#141414] nb-interactive"
+                    >
+                      <HeartPulse className="w-4 h-4 shrink-0" />
+                      <span>Open Email App</span>
+                    </a>
+                  </div>
+                  <div className="flex items-center justify-center gap-4">
+                    <button
+                      type="button"
+                      onClick={() => setSubmitted(false)}
+                      className="font-sans-body font-bold text-xs text-[#141414] underline hover:opacity-75 cursor-pointer"
+                    >
+                      Edit Inquiry
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSubmitted(false);
+                        setFormData({
+                          name: '',
+                          email: '',
+                          subject: 'club-info',
+                          graduationYear: '',
+                          currentStatus: '',
+                          message: '',
+                        });
+                      }}
+                      className="font-sans-body font-bold text-xs text-[var(--text-muted)] underline hover:text-[#141414] cursor-pointer"
+                    >
+                      Start New
+                    </button>
+                  </div>
                 </motion.div>
               ) : (
                 <form onSubmit={handleSubmit} className="flex flex-col gap-4">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="font-space text-xs font-medium text-neutral-300 mb-1.5 flex items-center justify-between">
+                      <label className="font-sans-body text-xs font-bold text-[#141414] mb-1.5 flex items-center justify-between">
                         <span>Full Name</span>
-                        <span className="text-[var(--accent-cyan)] text-[10px] uppercase font-mono tracking-wider">Required</span>
+                        <span className="text-[10px] uppercase font-extrabold px-2 py-0.5 rounded-full bg-[var(--accent-lavender)] border border-[#141414]">Required</span>
                       </label>
                       <input
                         type="text"
@@ -160,13 +248,13 @@ export default function JoinSection() {
                         placeholder="e.g. Alex Morgan"
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        className="w-full px-4 py-3 rounded-xl bg-[#0d0922]/90 border border-[var(--border)] text-white text-sm focus:outline-none focus:border-[var(--accent-cyan)] focus:ring-2 focus:ring-[var(--accent-cyan)]/25 transition-all placeholder:text-neutral-500 shadow-inner"
+                        className="w-full px-4 py-3 nb-input text-sm"
                       />
                     </div>
                     <div>
-                      <label className="font-space text-xs font-medium text-neutral-300 mb-1.5 flex items-center justify-between">
+                      <label className="font-sans-body text-xs font-bold text-[#141414] mb-1.5 flex items-center justify-between">
                         <span>Email Address</span>
-                        <span className="text-[var(--accent-cyan)] text-[10px] uppercase font-mono tracking-wider">Required</span>
+                        <span className="text-[10px] uppercase font-extrabold px-2 py-0.5 rounded-full bg-[var(--accent-lavender)] border border-[#141414]">Required</span>
                       </label>
                       <input
                         type="email"
@@ -174,60 +262,83 @@ export default function JoinSection() {
                         placeholder="alex@vitbhopal.ac.in"
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        className="w-full px-4 py-3 rounded-xl bg-[#0d0922]/90 border border-[var(--border)] text-white text-sm focus:outline-none focus:border-[var(--accent-cyan)] focus:ring-2 focus:ring-[var(--accent-cyan)]/25 transition-all placeholder:text-neutral-500 shadow-inner"
+                        className="w-full px-4 py-3 nb-input text-sm"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="font-space text-xs font-medium text-neutral-300 mb-1.5 block">
-                      Health Domain / Area of Interest
+                    <label className="font-sans-body text-xs font-bold text-[#141414] mb-1.5 block">
+                      Subject / Inquiry Type
                     </label>
                     <div className="relative">
                       <select
-                        value={formData.vertical}
-                        onChange={(e) => setFormData({ ...formData, vertical: e.target.value })}
-                        className="w-full px-4 py-3 rounded-xl bg-[#0d0922] border border-[var(--border)] text-white text-sm focus:outline-none focus:border-[var(--accent-cyan)] focus:ring-2 focus:ring-[var(--accent-cyan)]/25 transition-all appearance-none cursor-pointer pr-10 shadow-inner"
+                        value={formData.subject}
+                        onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+                        className="w-full px-4 py-3 nb-input text-sm appearance-none cursor-pointer pr-10 font-medium"
                       >
-                        <option value="wellness" className="bg-[#0e0a24] text-white py-2">Preventive Health & Student Wellness</option>
-                        <option value="marathon" className="bg-[#0e0a24] text-white py-2">Run Riot & Campus Fitness Marathons</option>
-                        <option value="clinical" className="bg-[#0e0a24] text-white py-2">Clinical Diagnostics & Patient Care</option>
-                        <option value="biomedical" className="bg-[#0e0a24] text-white py-2">Biomedical & Health Studies</option>
-                        <option value="general" className="bg-[#0e0a24] text-white py-2">General Health Inquiry</option>
+                        {SUBJECT_OPTIONS.map((opt) => (
+                          <option key={opt.value} value={opt.value} className="bg-white text-[#141414]">
+                            {opt.label}
+                          </option>
+                        ))}
                       </select>
-                      <ChevronDown className="w-4 h-4 text-[var(--accent-cyan)] absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                      <ChevronDown className="w-4 h-4 text-[#141414] absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                     </div>
                   </div>
 
+                  {formData.subject === 'alumni-update' && (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-3.5 rounded-xl bg-white border-2 border-[#141414]">
+                      <div>
+                        <label className="font-sans-body text-xs font-bold text-[#141414] mb-1.5 block">
+                          Graduation Year / Batch
+                        </label>
+                        <input
+                          type="text"
+                          placeholder="e.g. 2025 / 2021-25"
+                          value={formData.graduationYear}
+                          onChange={(e) => setFormData({ ...formData, graduationYear: e.target.value })}
+                          className="w-full px-3.5 py-2.5 nb-input text-sm tabular-nums"
+                        />
+                      </div>
+                      <div>
+                        <label className="font-sans-body text-xs font-bold text-[#141414] mb-1.5 block">
+                          Current Role / Organization
+                        </label>
+                        <input
+                          type="text"
+                          placeholder="e.g. SDE at XYZ / MS at ABC"
+                          value={formData.currentStatus}
+                          onChange={(e) => setFormData({ ...formData, currentStatus: e.target.value })}
+                          className="w-full px-3.5 py-2.5 nb-input text-sm"
+                        />
+                      </div>
+                    </div>
+                  )}
+
                   <div>
-                    <label className="font-space text-xs font-medium text-neutral-300 mb-1.5 block">
-                      Health Inquiry / Message
+                    <label className="font-sans-body text-xs font-bold text-[#141414] mb-1.5 block">
+                      Message / Details
                     </label>
                     <textarea
                       rows={3}
-                      placeholder="Ask a question about our health initiatives, campus fitness events, or wellness programs..."
+                      placeholder={
+                        formData.subject === 'alumni-update'
+                          ? 'Share your former club role, LinkedIn/GitHub updates, or anything else to update in the team spreadsheet...'
+                          : 'Share details about your project submission, club query, or collaboration idea...'
+                      }
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      className="w-full px-4 py-3 rounded-xl bg-[#0d0922]/90 border border-[var(--border)] text-white text-sm focus:outline-none focus:border-[var(--accent-cyan)] focus:ring-2 focus:ring-[var(--accent-cyan)]/25 transition-all placeholder:text-neutral-500 resize-none shadow-inner"
+                      className="w-full px-4 py-3 nb-input text-sm resize-none"
                     />
                   </div>
 
                   <button
                     type="submit"
-                    disabled={isSubmitting}
-                    className="w-full mt-2 py-3.5 rounded-xl bg-gradient-to-r from-[var(--accent-cyan)] to-[var(--accent-green)] text-black font-space font-bold text-xs sm:text-sm tracking-wide shadow-[0_0_20px_rgba(0,200,255,0.3)] hover:shadow-[0_0_30px_rgba(0,230,118,0.5)] active:scale-95 transition-all cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50"
+                    className="w-full mt-2 py-3.5 nb-pill bg-[var(--accent-mint)] text-[#141414] font-sans-body font-extrabold text-xs sm:text-sm tracking-tight nb-interactive cursor-pointer flex items-center justify-center gap-2"
                   >
-                    {isSubmitting ? (
-                      <>
-                        <div className="w-4 h-4 border-2 border-black border-t-transparent rounded-full animate-spin" />
-                        <span>Submitting Inquiry...</span>
-                      </>
-                    ) : (
-                      <>
-                        <HeartPulse className="w-4 h-4" />
-                        <span>Submit Health Inquiry</span>
-                      </>
-                    )}
+                    <HeartPulse className="w-4 h-4" />
+                    <span>Submit Health Inquiry</span>
                   </button>
                 </form>
               )}

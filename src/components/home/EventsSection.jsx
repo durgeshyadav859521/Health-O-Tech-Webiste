@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X } from 'lucide-react';
 import EventCard from './EventCard';
@@ -8,8 +8,6 @@ export default function EventsSection() {
   const [direction, setDirection] = useState(0);
   const [activePhotoByEvent, setActivePhotoByEvent] = useState({});
   const [previewPhoto, setPreviewPhoto] = useState(null);
-
-  const lastWheelTime = useRef(0);
 
   const eventsData = [
     {
@@ -21,9 +19,9 @@ export default function EventsSection() {
       location: 'VIT Bhopal Campus',
       type: 'Flagship Event',
       status: 'Completed',
-      accentColor: 'var(--accent-green)',
-      accentGlow: 'rgba(0, 230, 118, 0.15)',
-      badgeClass: 'bg-emerald-500/15 text-[var(--accent-green)] border-emerald-500/30',
+      accentColor: '#2EE59D',
+      accentBg: 'bg-[var(--accent-mint)]',
+      badgeClass: 'bg-[var(--accent-mint)] text-[#141414]',
       desc: 'Organized by Health-O-Tech in April 2026, Run Riot brought together over 500+ enthusiastic runners across certified 5K and 10K campus tracks, blending endurance sports with real-time biometric tracking demos, hydration checkpoints, and health assessments.',
       metrics: [
         { value: '500+', label: 'Runners & Sprinters' },
@@ -47,9 +45,9 @@ export default function EventsSection() {
       location: 'VIT Bhopal Auditorium',
       type: 'National Hackathon',
       status: 'Completed',
-      accentColor: 'var(--accent-cyan)',
-      accentGlow: 'rgba(0, 200, 255, 0.15)',
-      badgeClass: 'bg-cyan-500/15 text-[var(--accent-cyan)] border-cyan-500/30',
+      accentColor: '#60A5FA',
+      accentBg: 'bg-[var(--accent-sky)]',
+      badgeClass: 'bg-[var(--accent-sky)] text-[#141414]',
       desc: 'A high-intensity 36-hour hackathon where 60+ collegiate teams engineered edge-AI diagnostic models, automated triage assistants, and predictive radiology pipelines using real-world anonymized healthcare datasets.',
       metrics: [
         { value: '60+', label: 'Collegiate Teams' },
@@ -85,9 +83,9 @@ export default function EventsSection() {
       location: 'Embedded Systems Lab',
       type: 'Hands-on Bootcamp',
       status: 'Completed',
-      accentColor: 'var(--accent-green)',
-      accentGlow: 'rgba(0, 230, 118, 0.15)',
-      badgeClass: 'bg-emerald-500/15 text-[var(--accent-green)] border-emerald-500/30',
+      accentColor: '#2EE59D',
+      accentBg: 'bg-[var(--accent-mint)]',
+      badgeClass: 'bg-[var(--accent-mint)] text-[#141414]',
       desc: 'An immersive hands-on engineering lab where 120+ student developers wired AD8232 heart rate sensor shields to ESP32 and Arduino microcontrollers, calibrating analog biological signals into clean digital waveforms.',
       metrics: [
         { value: '120+', label: 'Student Builders' },
@@ -123,9 +121,9 @@ export default function EventsSection() {
       location: 'Virtual & Campus Hybrid',
       type: 'Keynote & Panel',
       status: 'Completed',
-      accentColor: 'var(--accent-purple)',
-      accentGlow: 'rgba(168, 85, 247, 0.15)',
-      badgeClass: 'bg-purple-500/15 text-[var(--accent-purple)] border-purple-500/30',
+      accentColor: '#C4B5FD',
+      accentBg: 'bg-[var(--accent-lavender)]',
+      badgeClass: 'bg-[var(--accent-lavender)] text-[#141414]',
       desc: 'A landmark hybrid conference featuring distinguished talks from medical informatics researchers, hospital administrators, and bioengineering leads exploring the future of patient care, ethical AI guidelines, and academic publications.',
       metrics: [
         { value: '400+', label: 'Registered Delegates' },
@@ -169,25 +167,8 @@ export default function EventsSection() {
     return () => clearInterval(timer);
   }, [activeEventIdx, paginate]);
 
-  // Laptop/Mouse Wheel & Trackpad Gesture Handler (triggered when hovering over the carousel card)
-  const handleWheel = (e) => {
-    const now = Date.now();
-    if (now - lastWheelTime.current < 700) return; // 700ms cooldown to ensure smooth single-card transitions
-
-    const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-    if (Math.abs(delta) > 20) {
-      lastWheelTime.current = now;
-      if (delta > 0) {
-        paginate(1);
-      } else {
-        paginate(-1);
-      }
-    }
-  };
-
   // Touch & Mouse Drag / Swipe Handler
   const handleDragEnd = (e, { offset, velocity }) => {
-    const swipePower = Math.abs(offset.x) * velocity.x;
     if (offset.x < -60 || velocity.x < -400) {
       paginate(1);
     } else if (offset.x > 60 || velocity.x > 400) {
@@ -242,9 +223,12 @@ export default function EventsSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-          className="font-orbitron font-extrabold text-2xl sm:text-4xl lg:text-5xl text-white tracking-tight mb-4"
+          className="font-display font-extrabold text-2xl sm:text-4xl lg:text-5xl text-[#141414] tracking-[-0.02em] mb-4"
         >
-          Featured <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--accent-green)] to-[var(--accent-cyan)]">Events</span>
+          Featured{' '}
+          <span className="inline-block px-2.5 py-0.5 rounded-xl bg-[var(--accent-mint)] border-2 border-[#141414] shadow-[3px_3px_0px_#141414]">
+            Events
+          </span>
         </motion.h2>
 
         <motion.p
@@ -252,19 +236,16 @@ export default function EventsSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.6, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-          className="font-space text-[var(--text-muted)] text-sm sm:text-base leading-relaxed"
+          className="font-sans-body text-[var(--text-muted)] font-medium text-sm sm:text-base leading-relaxed"
         >
-          From campus health marathons to national med-tech hackathons, explore our signature events with live swipe & scroll.
+          From campus health marathons to national med-tech hackathons, explore our signature events with live swipe &amp; card controls.
         </motion.p>
       </div>
 
       {/* ========================================================================= */}
-      {/* SINGLE-EVENT CAROUSEL CONTAINER (SWIPE + WHEEL SCROLLABLE)                */}
+      {/* SINGLE-EVENT CAROUSEL CONTAINER (SWIPE + ARROW CONTROLS)                  */}
       {/* ========================================================================= */}
-      <div
-        className="relative w-full cursor-grab active:cursor-grabbing select-none"
-        onWheel={handleWheel}
-      >
+      <div className="relative w-full cursor-grab active:cursor-grabbing select-none">
         <AnimatePresence initial={false} custom={direction} mode="wait">
           <motion.div
             key={currentEvent.id}
@@ -307,14 +288,14 @@ export default function EventsSection() {
               <button
                 type="button"
                 onClick={() => setPreviewPhoto(null)}
-                className="absolute -top-12 right-0 p-2 rounded-xl bg-white/10 text-white hover:bg-white/20 transition-all cursor-pointer"
+                className="absolute -top-12 right-0 p-2 rounded-full bg-white border-2 border-[#141414] text-[#141414] shadow-[2px_2px_0px_#141414] nb-interactive-sm cursor-pointer"
               >
-                <X className="w-6 h-6" />
+                <X className="w-5 h-5" />
               </button>
               <img
                 src={previewPhoto}
                 alt="Enlarged Event Preview"
-                className="w-full h-auto max-h-[80vh] object-contain rounded-2xl border border-white/20 shadow-2xl"
+                className="w-full h-auto max-h-[80vh] object-contain rounded-2xl border-2 border-[#141414] shadow-[6px_6px_0px_#141414] bg-white"
               />
             </div>
           </motion.div>

@@ -1,26 +1,26 @@
-import { motion } from 'framer-motion';
-import { Compass, UserCheck, Cpu, Calendar, Award } from 'lucide-react';
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Compass, UserCheck, Cpu, Calendar, Award, Plus, Minus, MessageCircleQuestion } from 'lucide-react';
+import { smoothScrollTo } from '../../lib/utils';
 
 export default function FaqSection() {
+  const [openIndex, setOpenIndex] = useState(0);
+
   const faqs = [
     {
       idx: '01',
       category: 'MISSION & IDENTITY',
       icon: Compass,
-      accentColor: 'text-[var(--accent-cyan)]',
-      borderAccent: 'border-[var(--accent-cyan)]/40',
-      bgGlow: 'from-[var(--accent-cyan)]/15',
+      iconBg: 'bg-[var(--accent-sky)]',
       q: 'What is Health-O-Tech (HOT) and what makes it unique?',
-      a: 'Health-O-Tech is VIT Bhopal University\'s premier student organization established at the convergence of clinical medicine, computer science, and bio-engineering. Unlike traditional software clubs, we focus on real-world medical impact: creating AI models for diagnostics, assembling embedded IoT telemetry devices, and hosting campus-wide fitness marathons like Run Riot.',
+      a: "Health-O-Tech is VIT Bhopal University's premier student organization established at the convergence of clinical medicine, computer science, and bio-engineering. Unlike traditional software clubs, we focus on real-world medical impact: creating AI models for diagnostics, assembling embedded IoT telemetry devices, and hosting campus-wide fitness marathons like Run Riot.",
       tag: 'Convergence of Code & Biology',
     },
     {
       idx: '02',
       category: 'ELIGIBILITY & ONBOARDING',
       icon: UserCheck,
-      accentColor: 'text-[var(--accent-green)]',
-      borderAccent: 'border-[var(--accent-green)]/40',
-      bgGlow: 'from-[var(--accent-green)]/15',
+      iconBg: 'bg-[var(--accent-mint)]',
       q: 'Do I need prior biology or medical experience to join?',
       a: 'Not at all! Healthcare technology requires computer science engineers, IoT hardware enthusiasts, UI/UX designers, content writers, and event organizers. We provide structured peer mentorship to help members learn biomedical concepts, medical imaging pipelines, and sensor interfacing from the ground up.',
       tag: 'Zero Prerequisites Required',
@@ -29,9 +29,7 @@ export default function FaqSection() {
       idx: '03',
       category: 'CORE TECH STACK',
       icon: Cpu,
-      accentColor: 'text-[var(--accent-purple)]',
-      borderAccent: 'border-[var(--accent-purple)]/40',
-      bgGlow: 'from-[var(--accent-purple)]/15',
+      iconBg: 'bg-[var(--accent-lavender)]',
       q: 'What technologies and frameworks does the club use?',
       a: 'Our technical teams work with Python, PyTorch, TensorFlow, and MONAI for medical machine learning; C++, Arduino, FreeRTOS, and ESP32 for wearable bio-sensors; PostgreSQL, FHIR/HL7, and Supabase for clinical database architectures; and React, Tailwind, and React Native for clinical dashboard interfaces.',
       tag: 'Full-Stack Clinical Engineering',
@@ -40,9 +38,7 @@ export default function FaqSection() {
       idx: '04',
       category: 'EVENTS & FLAGSHIPS',
       icon: Calendar,
-      accentColor: 'text-amber-400',
-      borderAccent: 'border-amber-400/40',
-      bgGlow: 'from-amber-400/15',
+      iconBg: 'bg-[var(--accent-amber)]',
       q: 'How can I participate in events like Run Riot and MedHack?',
       a: 'Announcements are posted on our official Instagram (@healthtech_vitb) and internal club communication channels. Member recruitments occur at the start of academic semesters, and hackathons/marathons are open to all university students across all departments.',
       tag: 'Campus-Wide Open Access',
@@ -51,106 +47,130 @@ export default function FaqSection() {
       idx: '05',
       category: 'RESEARCH & PATENTS',
       icon: Award,
-      accentColor: 'text-rose-400',
-      borderAccent: 'border-rose-400/40',
-      bgGlow: 'from-rose-400/15',
+      iconBg: 'bg-[var(--accent-rose)]',
       q: 'Can members publish research papers and file patents?',
       a: 'Yes! Our Research & Innovations vertical actively guides students in writing academic papers for IEEE conferences, preparing clinical trial datasets, and submitting provisional patent applications for assistive healthcare devices and biomedical algorithms.',
       tag: 'IEEE Papers & Intellectual Property',
     },
   ];
 
+  const toggleItem = (idx) => {
+    setOpenIndex((prev) => (prev === idx ? -1 : idx));
+  };
+
   return (
-    <section id="faq" className="relative pt-20 pb-8 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
-      {/* Section Header */}
-      <div className="text-center max-w-2xl mx-auto mb-16">
-        <motion.h2
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-          className="font-orbitron font-extrabold text-2xl sm:text-4xl text-white tracking-tight mb-4"
-        >
-          Frequently Asked <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--accent-cyan)] to-[var(--accent-green)]">Questions</span>
-        </motion.h2>
+    <section id="faq" className="relative py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-x-12 lg:gap-y-6 items-start">
+        {/* Header (First on Mobile & Desktop Left Col) */}
+        <div className="order-1 lg:col-span-5">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 mb-4 bg-[var(--accent-lavender)] nb-badge font-sans-body text-xs font-extrabold uppercase tracking-wider text-[#141414]">
+            <MessageCircleQuestion className="w-4 h-4" />
+            <span>Quick Answers</span>
+          </div>
 
-        <motion.p
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.6, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-          className="font-space text-[var(--text-muted)] text-xs sm:text-sm leading-relaxed"
-        >
-          Everything you need to know about joining Health-O-Tech, participating in our projects, and competing in hackathons.
-        </motion.p>
-      </div>
+          <h2 className="font-display font-extrabold text-2xl sm:text-4xl lg:text-5xl text-[#141414] tracking-[-0.02em] mb-4 leading-tight">
+            Frequently Asked{' '}
+            <span className="inline-block px-2.5 py-0.5 rounded-xl bg-[var(--accent-mint)] border-2 border-[#141414] shadow-[3px_3px_0px_#141414]">
+              Questions
+            </span>
+          </h2>
 
-      {/* Sticky Stacking Cards Container */}
-      <div className="relative flex flex-col pb-4">
-        {faqs.map((faq, idx) => {
-          const IconComponent = faq.icon;
-          const isLast = idx === faqs.length - 1;
-          return (
-            <motion.div
-              key={faq.q}
-              initial={{ opacity: 0, y: 25 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.45, ease: 'easeOut' }}
-              className="sticky w-full"
-              style={{
-                top: `${96 + idx * 24}px`,
-                zIndex: 10 + idx,
-                marginBottom: isLast ? '24px' : '26vh',
-              }}
-            >
+          <p className="font-sans-body text-[var(--text-muted)] font-medium text-sm sm:text-base leading-relaxed">
+            Everything you need to know about joining Health-O-Tech, collaborating on biomedical projects, and competing in hackathons.
+          </p>
+        </div>
+
+        {/* Clean Interactive Accordion (After Header on Mobile, Right Col on Desktop) */}
+        <div className="order-2 lg:col-span-7 lg:row-span-2 flex flex-col gap-3.5">
+          {faqs.map((faq, idx) => {
+            const IconComponent = faq.icon;
+            const isOpen = openIndex === idx;
+
+            return (
               <div
-                className={`relative rounded-3xl border ${faq.borderAccent} bg-[#0D0A22] p-6 sm:p-8 shadow-[0_-14px_36px_rgba(0,0,0,0.9)] backdrop-blur-2xl transition-[border-color,box-shadow] duration-200 overflow-hidden hover:border-white/30`}
+                key={faq.q}
+                className={`nb-card-sm transition-colors duration-150 overflow-hidden ${
+                  isOpen ? 'bg-white' : 'bg-white/95 hover:bg-white'
+                }`}
               >
-                {/* Top Ambient Glow Gradient */}
-                <div
-                  className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${faq.bgGlow} via-white/20 to-transparent`}
-                />
-
-                {/* Card Top Meta Bar: Category Pill + Serial Index */}
-                <div className="flex items-center justify-between pb-4 border-b border-white/5 mb-5">
-                  <div className="flex items-center gap-2">
-                    <div className={`p-1.5 rounded-lg bg-white/5 ${faq.accentColor}`}>
-                      <IconComponent className="w-3.5 h-3.5" />
+                <button
+                  type="button"
+                  onClick={() => toggleItem(idx)}
+                  aria-expanded={isOpen}
+                  className="w-full p-5 sm:p-6 flex items-center justify-between gap-4 text-left cursor-pointer focus:outline-none"
+                >
+                  <div className="flex items-center gap-3.5 min-w-0">
+                    <div
+                      className={`w-10 h-10 nb-icon-circle ${faq.iconBg} text-[#141414] flex items-center justify-center shrink-0`}
+                    >
+                      <IconComponent className="w-4 h-4" />
                     </div>
-                    <span className={`font-space text-[11px] font-bold tracking-wider uppercase ${faq.accentColor}`}>
-                      {faq.category}
-                    </span>
+                    <div className="min-w-0">
+                      <h3 className="font-display font-extrabold text-sm sm:text-base text-[#141414] tracking-[-0.01em] leading-snug">
+                        {faq.q}
+                      </h3>
+                    </div>
                   </div>
 
-                  <div className="flex items-center gap-2 font-mono text-xs text-[var(--text-muted)]">
-                    <span className="font-bold text-white">{faq.idx}</span>
-                    <span>/</span>
-                    <span>05</span>
+                  <div
+                    className={`w-8 h-8 nb-icon-circle flex items-center justify-center shrink-0 transition-colors ${
+                      isOpen ? 'bg-[var(--accent-mint)]' : 'bg-[var(--bg)]'
+                    }`}
+                  >
+                    {isOpen ? (
+                      <Minus className="w-4 h-4 text-[#141414]" />
+                    ) : (
+                      <Plus className="w-4 h-4 text-[#141414]" />
+                    )}
                   </div>
-                </div>
+                </button>
 
-                {/* Question */}
-                <h3 className="font-orbitron font-extrabold text-base sm:text-xl text-white mb-3 tracking-tight leading-snug">
-                  {faq.q}
-                </h3>
-
-                {/* Full Answer */}
-                <p className="font-space text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed mb-5">
-                  {faq.a}
-                </p>
-
-                {/* Card Bottom Tag */}
-                <div className="flex items-center justify-between pt-3 border-t border-white/5 font-space text-[10px] text-[var(--text-muted)]">
-                  <span className="uppercase tracking-widest font-mono">
-                    {faq.tag}
-                  </span>
-                  <span className="font-mono text-white/30">HOT_ARCHIVE // VERIFIED</span>
-                </div>
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      key="content"
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.24, ease: [0.25, 1, 0.5, 1] }}
+                      className="overflow-hidden"
+                    >
+                      <div className="px-5 sm:px-6 pb-5 sm:pb-6 pt-0">
+                        <div className="pt-4 border-t-2 border-[#141414]/15">
+                          <p className="font-sans-body text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed mb-4">
+                            {faq.a}
+                          </p>
+                          <span className="inline-block font-sans-body font-bold text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-[var(--bg)] border border-[#141414] text-[#141414]">
+                            {faq.tag}
+                          </span>
+                        </div>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
-            </motion.div>
-          );
-        })}
+            );
+          })}
+        </div>
+
+        {/* Quick Help Card (After Questions on Mobile, Under Header in Left Col on Desktop) */}
+        <div className="order-3 lg:col-span-5">
+          <div className="nb-card-sm bg-white p-5">
+            <p className="font-display font-extrabold text-sm text-[#141414] mb-1">
+              Still have a question?
+            </p>
+            <p className="font-sans-body text-xs text-[var(--text-muted)] leading-relaxed mb-4">
+              Reach out directly through our Health & Wellness Inquiry Desk below and our coordinators will get back to you.
+            </p>
+            <button
+              type="button"
+              onClick={() => smoothScrollTo('join')}
+              className="px-4 py-2.5 nb-pill bg-[var(--accent-sky)] text-[#141414] font-sans-body font-extrabold text-xs nb-interactive cursor-pointer"
+            >
+              Ask the Coordinators
+            </button>
+          </div>
+        </div>
       </div>
     </section>
   );

@@ -13,13 +13,7 @@ export default function EventCard({
   const currentPhoto = event.photos[activePhotoIdx] || event.photos[0];
 
   return (
-    <div className="relative rounded-3xl bg-[var(--surface-card)] border border-[var(--border-accent)] p-6 sm:p-8 lg:p-10 backdrop-blur-2xl shadow-2xl overflow-hidden">
-      {/* Ambient Radial Glow */}
-      <div
-        className="absolute top-0 right-0 w-96 h-96 rounded-full blur-3xl pointer-events-none opacity-20"
-        style={{ backgroundColor: event.accentGlow || 'var(--accent-green)' }}
-      />
-
+    <div className="relative nb-card bg-white p-6 sm:p-8 lg:p-10 overflow-hidden">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
         {/* Left Column: Event Details & Metrics */}
         <div className="lg:col-span-6 flex flex-col justify-between h-full">
@@ -27,7 +21,7 @@ export default function EventCard({
             {/* Top Bar inside Card: Left side has Page & Arrow Navigation, Right side has Badges */}
             <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
               {/* Page and Arrow Count (Top-Left of Event Card) */}
-              <div className="flex items-center gap-1 bg-white/5 border border-white/10 rounded-xl p-1 backdrop-blur-md shadow-sm">
+              <div className="flex items-center gap-1 bg-[var(--bg)] border-2 border-[#141414] rounded-full p-1 shadow-[2px_2px_0px_#141414]">
                 <button
                   type="button"
                   onClick={(e) => {
@@ -35,13 +29,13 @@ export default function EventCard({
                     if (onPrev) onPrev();
                   }}
                   aria-label="Previous Event"
-                  className="w-7 h-7 rounded-lg hover:bg-white/10 text-neutral-300 hover:text-white flex items-center justify-center transition-all cursor-pointer active:scale-90"
+                  className="w-7 h-7 rounded-full hover:bg-[var(--accent-mint)] text-[#141414] flex items-center justify-center transition-colors cursor-pointer active:scale-90"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
-                <span className="font-space font-mono text-xs px-2 font-bold tracking-wider text-white select-none">
-                  <span className="text-[var(--accent-cyan)]">{String(activeEventIdx + 1).padStart(2, '0')}</span>
-                  <span className="text-neutral-500 mx-1">/</span>
+                <span className="font-sans-body tabular-nums text-xs px-2 font-extrabold tracking-wider text-[#141414] select-none">
+                  <span>{String(activeEventIdx + 1).padStart(2, '0')}</span>
+                  <span className="text-[var(--text-muted)] mx-1">/</span>
                   <span>{String(totalEvents).padStart(2, '0')}</span>
                 </span>
                 <button
@@ -51,7 +45,7 @@ export default function EventCard({
                     if (onNext) onNext();
                   }}
                   aria-label="Next Event"
-                  className="w-7 h-7 rounded-lg hover:bg-white/10 text-neutral-300 hover:text-white flex items-center justify-center transition-all cursor-pointer active:scale-90"
+                  className="w-7 h-7 rounded-full hover:bg-[var(--accent-mint)] text-[#141414] flex items-center justify-center transition-colors cursor-pointer active:scale-90"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>
@@ -60,50 +54,55 @@ export default function EventCard({
               {/* Event Type & Meta Badges */}
               <div className="flex flex-wrap items-center gap-2">
                 <span
-                  className={`font-orbitron text-[10px] tracking-wider px-3 py-1 rounded-full font-bold uppercase border ${event.badgeClass}`}
+                  className={`font-sans-body text-[10px] tracking-wider px-3 py-1 nb-badge font-extrabold uppercase ${event.badgeClass}`}
                 >
                   {event.type}
                 </span>
-                <span className="font-space text-[11px] px-2.5 py-1 rounded-full bg-white/[0.04] text-white flex items-center gap-1.5 border border-white/5">
-                  <Calendar className="w-3 h-3 text-[var(--accent-cyan)]" />
+                <span className="font-sans-body text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[var(--bg)] text-[#141414] flex items-center gap-1.5 border-2 border-[#141414]">
+                  <Calendar className="w-3 h-3 text-[#141414]" />
                   {event.date}
                 </span>
-                <span className="font-space text-[11px] px-2.5 py-1 rounded-full bg-white/[0.04] text-white flex items-center gap-1.5 border border-white/5">
-                  <MapPin className="w-3 h-3 text-rose-400" />
+                <span className="font-sans-body text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[var(--bg)] text-[#141414] flex items-center gap-1.5 border-2 border-[#141414]">
+                  <MapPin className="w-3 h-3 text-[#141414]" />
                   {event.location}
                 </span>
               </div>
             </div>
 
             {/* Title & Edition */}
-            <h3 className="font-orbitron font-extrabold text-2xl sm:text-3xl text-white mb-2 leading-tight">
-              {event.title} <span style={{ color: event.accentColor }}>{event.edition}</span>
+            <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-[#141414] mb-2 leading-tight">
+              {event.title}{' '}
+              <span
+                className="inline-block px-2 py-0.5 rounded-xl border-2 border-[#141414] shadow-[2px_2px_0px_#141414]"
+                style={{ backgroundColor: event.accentColor }}
+              >
+                {event.edition}
+              </span>
             </h3>
 
             {/* Subtitle / Punchline */}
-            <p className="font-space text-xs sm:text-sm text-[var(--accent-cyan)] font-semibold uppercase tracking-wider mb-4">
+            <p className="font-sans-body text-xs sm:text-sm text-[#141414] font-bold uppercase tracking-wider mb-4">
               {event.subtitle}
             </p>
 
             {/* Description */}
-            <p className="font-space text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed mb-6">
+            <p className="font-sans-body text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed mb-6">
               {event.desc}
             </p>
 
-            {/* Dynamic Highlights / Metrics Grid */}
+            {/* High-Contrast Metric Cards Grid */}
             <div className="grid grid-cols-2 gap-3 mb-6">
               {event.metrics.map((m, idx) => (
                 <div
                   key={idx}
-                  className="p-3 rounded-xl bg-white/[0.03] border border-white/5 hover:border-white/15 transition-colors"
+                  className={`p-3.5 nb-card-sm ${
+                    idx % 2 === 1 ? 'bg-[var(--bg)]' : 'bg-white'
+                  }`}
                 >
-                  <div
-                    className="font-orbitron font-bold text-base sm:text-lg text-white"
-                    style={{ color: idx % 2 === 1 ? event.accentColor : 'white' }}
-                  >
+                  <div className="font-display font-extrabold text-lg sm:text-xl text-[#141414] tabular-nums">
                     {m.value}
                   </div>
-                  <div className="font-space text-[11px] text-[var(--text-muted)] truncate">
+                  <div className="font-sans-body text-[11px] font-semibold text-[var(--text-muted)] truncate">
                     {m.label}
                   </div>
                 </div>
@@ -112,9 +111,9 @@ export default function EventCard({
           </div>
 
           {/* Bottom Footnote Hint */}
-          <div className="pt-2 border-t border-white/5 flex items-center justify-between text-xs text-neutral-400 font-space italic">
-            <span>📸 Click photo to open high-resolution gallery</span>
-            <span className="flex items-center gap-1 font-mono text-[10px] text-[var(--accent-cyan)] not-italic uppercase">
+          <div className="pt-3 border-t-2 border-[#141414]/15 flex items-center justify-between text-xs text-[var(--text-muted)] font-sans-body">
+            <span className="font-medium">Click photo to open high-resolution gallery</span>
+            <span className="flex items-center gap-1 font-bold text-[10px] text-[#141414] uppercase px-2.5 py-0.5 rounded-full bg-[var(--accent-mint)] border border-[#141414]">
               <Sparkles className="w-3 h-3" />
               {event.status}
             </span>
@@ -125,7 +124,7 @@ export default function EventCard({
         <div className="lg:col-span-6 flex flex-col gap-3">
           {/* Main Featured Photo Display */}
           <div
-            className="relative aspect-video rounded-2xl overflow-hidden border border-[var(--border-accent)] bg-black/60 shadow-xl cursor-pointer group select-none"
+            className="relative aspect-video rounded-2xl overflow-hidden border-2 border-[#141414] bg-white shadow-[4px_4px_0px_#141414] cursor-pointer group select-none"
             onClick={() => onOpenLightbox(currentPhoto.src)}
           >
             <img
@@ -135,21 +134,21 @@ export default function EventCard({
               decoding="async"
               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
             />
-            {/* Gradient Overlay & Caption */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent flex items-end p-4">
-              <span className="font-space text-xs sm:text-sm text-white/95 font-medium leading-snug drop-shadow-md">
+            {/* Caption Bar */}
+            <div className="absolute bottom-0 inset-x-0 bg-white/95 border-t-2 border-[#141414] px-4 py-2.5">
+              <span className="font-sans-body text-xs sm:text-sm text-[#141414] font-bold leading-snug block">
                 {currentPhoto.caption}
               </span>
             </div>
 
             {/* Expand Hover Badge */}
-            <div className="absolute top-3 right-3 p-2 rounded-xl bg-black/60 text-white backdrop-blur-md opacity-0 group-hover:opacity-100 transition-opacity border border-white/20 shadow-lg">
-              <ExternalLink className="w-4 h-4 text-[var(--accent-cyan)]" />
+            <div className="absolute top-3 right-3 p-2 rounded-full bg-white text-[#141414] opacity-0 group-hover:opacity-100 transition-opacity border-2 border-[#141414] shadow-[2px_2px_0px_#141414]">
+              <ExternalLink className="w-4 h-4 text-[#141414]" />
             </div>
           </div>
 
           {/* Thumbnails Row */}
-          <div className="grid grid-cols-4 gap-2">
+          <div className="grid grid-cols-4 gap-2.5">
             {event.photos.map((photo, pIdx) => {
               const isActive = activePhotoIdx === pIdx;
               return (
@@ -157,15 +156,11 @@ export default function EventCard({
                   key={photo.src}
                   type="button"
                   onClick={() => onSelectPhoto(pIdx)}
-                  className={`relative aspect-video rounded-xl overflow-hidden border-2 transition-all cursor-pointer ${
+                  className={`relative aspect-video rounded-xl overflow-hidden border-2 border-[#141414] cursor-pointer transition-transform duration-150 ${
                     isActive
-                      ? 'scale-95 shadow-md'
-                      : 'border-white/10 opacity-55 hover:opacity-100'
+                      ? 'shadow-[3px_3px_0px_#141414] -translate-y-0.5 ring-2 ring-[#141414]'
+                      : 'opacity-65 hover:opacity-100 shadow-[2px_2px_0px_#141414]'
                   }`}
-                  style={{
-                    borderColor: isActive ? event.accentColor : undefined,
-                    boxShadow: isActive ? `0 0 12px ${event.accentColor}80` : undefined,
-                  }}
                   title={photo.caption}
                 >
                   <img
