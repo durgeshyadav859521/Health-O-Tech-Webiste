@@ -16,9 +16,8 @@ export default function DomainsSection() {
       tagline: 'Deep Learning & Medical Imaging',
       desc: 'Developing CNN and Vision Transformer models for MRI/CT scans, dermatological lesion segmentation, and automated radiology reports.',
       tags: ['PyTorch', 'TensorFlow', 'MONAI', 'Computer Vision'],
-      accentColor: 'text-[var(--accent-cyan)]',
-      borderGlow: 'hover:border-[var(--accent-cyan)] hover:shadow-[0_0_25px_rgba(0,200,255,0.25)]',
-      bgGlow: 'from-[var(--accent-cyan)]/10',
+      iconBg: 'bg-[var(--accent-sky)]',
+      tagBg: 'bg-[var(--accent-sky)]/25',
     },
     {
       icon: Activity,
@@ -26,9 +25,8 @@ export default function DomainsSection() {
       tagline: 'Real-time Telemetry & Wearables',
       desc: 'Engineering low-power embedded circuits, PPG heart rate trackers, ECG acquisition nodes, and MQTT-driven remote patient monitoring.',
       tags: ['ESP32', 'BLE / Zigbee', 'Bio-Sensors', 'FreeRTOS'],
-      accentColor: 'text-[var(--accent-green)]',
-      borderGlow: 'hover:border-[var(--accent-green)] hover:shadow-[0_0_25px_rgba(0,230,118,0.25)]',
-      bgGlow: 'from-[var(--accent-green)]/10',
+      iconBg: 'bg-[var(--accent-mint)]',
+      tagBg: 'bg-[var(--accent-mint)]/30',
     },
     {
       icon: Dna,
@@ -36,9 +34,8 @@ export default function DomainsSection() {
       tagline: 'Computational DNA Analysis',
       desc: 'Investigating genome sequence alignment, CRISPR off-target predictive scoring, structural protein folding, and transcriptomic pipelines.',
       tags: ['Biopython', 'AlphaFold', 'BLAST', 'Genomics'],
-      accentColor: 'text-[var(--accent-purple)]',
-      borderGlow: 'hover:border-[var(--accent-purple)] hover:shadow-[0_0_25px_rgba(168,85,247,0.25)]',
-      bgGlow: 'from-[var(--accent-purple)]/10',
+      iconBg: 'bg-[var(--accent-lavender)]',
+      tagBg: 'bg-[var(--accent-lavender)]/35',
     },
     {
       icon: Database,
@@ -46,9 +43,8 @@ export default function DomainsSection() {
       tagline: 'Clinical Data Interoperability',
       desc: 'Architecting secure FHIR/HL7 compliant healthcare databases, automated electronic health records, and privacy-preserving federated clinical data.',
       tags: ['FHIR / HL7', 'PostgreSQL', 'HIPAA Compliance', 'Supabase'],
-      accentColor: 'text-amber-400',
-      borderGlow: 'hover:border-amber-400 hover:shadow-[0_0_25px_rgba(251,191,36,0.25)]',
-      bgGlow: 'from-amber-400/10',
+      iconBg: 'bg-[var(--accent-amber)]',
+      tagBg: 'bg-[var(--accent-amber)]/35',
     },
     {
       icon: Bot,
@@ -56,9 +52,8 @@ export default function DomainsSection() {
       tagline: 'Mechatronics for Healthcare',
       desc: 'Designing assistive robotic exoskeletons, EMG-controlled myoelectric prosthetic hands, and precision surgical calibration platforms.',
       tags: ['ROS 2', 'CAD / 3D Print', 'Actuators', 'Kinematics'],
-      accentColor: 'text-rose-400',
-      borderGlow: 'hover:border-rose-400 hover:shadow-[0_0_25px_rgba(251,113,133,0.25)]',
-      bgGlow: 'from-rose-400/10',
+      iconBg: 'bg-[var(--accent-rose)]',
+      tagBg: 'bg-[var(--accent-rose)]/35',
     },
     {
       icon: Glasses,
@@ -66,9 +61,8 @@ export default function DomainsSection() {
       tagline: 'Immersive Medical Simulations',
       desc: 'Crafting interactive virtual anatomical simulations for medical student training, neuro-rehabilitation games, and surgical 3D spatial planning.',
       tags: ['Unity 3D', 'WebXR', 'Spatial Audio', 'Haptics'],
-      accentColor: 'text-sky-400',
-      borderGlow: 'hover:border-sky-400 hover:shadow-[0_0_25px_rgba(56,189,248,0.25)]',
-      bgGlow: 'from-sky-400/10',
+      iconBg: 'bg-[var(--accent-sky)]',
+      tagBg: 'bg-[var(--accent-sky)]/25',
     },
   ];
 
@@ -95,15 +89,19 @@ export default function DomainsSection() {
   return (
     <section id="domains" className="relative py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
       {/* Section Header */}
-      <div className="text-center max-w-3xl mx-auto mb-16">
+      <div className="text-center max-w-3xl mx-auto mb-14">
         <motion.h2
           initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-          className="font-orbitron font-extrabold text-2xl sm:text-4xl lg:text-5xl text-white tracking-tight mb-4"
+          className="font-display font-extrabold text-2xl sm:text-4xl lg:text-5xl text-[#141414] tracking-[-0.02em] mb-4"
         >
-          Core <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--accent-cyan)] to-[var(--accent-green)]">Domains</span> We Explore
+          Core{' '}
+          <span className="inline-block px-2.5 py-0.5 rounded-xl bg-[var(--accent-lavender)] border-2 border-[#141414] shadow-[3px_3px_0px_#141414]">
+            Domains
+          </span>{' '}
+          We Explore
         </motion.h2>
 
         <motion.p
@@ -111,7 +109,7 @@ export default function DomainsSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.6, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-          className="font-space text-[var(--text-muted)] text-sm sm:text-base leading-relaxed"
+          className="font-sans-body text-[var(--text-muted)] font-medium text-sm sm:text-base leading-relaxed"
         >
           Specialized technological divisions where our core teams ideate, research, develop prototypes, and compete.
         </motion.p>
@@ -131,42 +129,39 @@ export default function DomainsSection() {
             <motion.div
               key={domain.title}
               variants={cardVariants}
-              className={`group relative p-6 sm:p-7 rounded-2xl bg-[var(--surface-card)] border border-[var(--border-accent)] ${domain.borderGlow} backdrop-blur-xl transition-[border-color,box-shadow] duration-200 flex flex-col justify-between overflow-hidden`}
+              className="group relative p-6 sm:p-7 nb-card nb-interactive flex flex-col justify-between overflow-hidden"
             >
-              {/* Subtle Ambient Hover Glow in Corner */}
-              <div className={`absolute -top-16 -right-16 w-32 h-32 bg-gradient-to-br ${domain.bgGlow} to-transparent rounded-full blur-2xl group-hover:scale-150 transition-transform duration-500 pointer-events-none`} />
-
               <div>
                 {/* Icon Header */}
                 <div className="flex items-center justify-between mb-5">
-                  <div className={`w-12 h-12 rounded-xl flex items-center justify-center bg-white/5 ${domain.accentColor} group-hover:scale-110 transition-transform`}>
+                  <div className={`w-12 h-12 nb-icon-circle flex items-center justify-center ${domain.iconBg} text-[#141414]`}>
                     <Icon className="w-6 h-6" />
                   </div>
-                  <span className="font-space text-[11px] font-mono tracking-widest text-[var(--text-muted)] group-hover:text-white transition-colors">
+                  <span className="font-display font-extrabold text-xs tabular-nums px-2.5 py-1 rounded-full bg-[var(--bg)] border-2 border-[#141414] text-[#141414]">
                     0{idx + 1}
                   </span>
                 </div>
 
                 {/* Title & Tagline */}
-                <h3 className="font-orbitron font-bold text-lg sm:text-xl text-white mb-1 group-hover:text-[var(--accent-cyan)] transition-colors">
+                <h3 className="font-display font-extrabold text-lg sm:text-xl text-[#141414] mb-1">
                   {domain.title}
                 </h3>
-                <p className={`font-space text-xs font-semibold uppercase tracking-wider mb-3 ${domain.accentColor}`}>
+                <p className="font-sans-body text-xs font-bold uppercase tracking-wider mb-3 text-[var(--text-muted)]">
                   {domain.tagline}
                 </p>
 
                 {/* Description */}
-                <p className="font-space text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed mb-6">
+                <p className="font-sans-body text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed mb-6">
                   {domain.desc}
                 </p>
               </div>
 
               {/* Tags */}
-              <div className="flex flex-wrap gap-1.5 pt-4 border-t border-white/5">
+              <div className="flex flex-wrap gap-1.5 pt-4 border-t-2 border-[#141414]/15">
                 {domain.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="font-space text-[10px] px-2.5 py-1 rounded-lg bg-white/[0.04] text-[var(--text-muted)] group-hover:text-neutral-300 transition-colors"
+                    className={`font-sans-body font-bold text-[10px] px-2.5 py-1 rounded-full border border-[#141414] text-[#141414] ${domain.tagBg}`}
                   >
                     {tag}
                   </span>

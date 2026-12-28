@@ -14,6 +14,7 @@ function HomePage() {
       <DomainsSection />
       <EventsSection />
       <MilestonesSection />
+      
       <FaqSection />
       <JoinSection />
     </main>

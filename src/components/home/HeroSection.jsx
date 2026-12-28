@@ -37,8 +37,8 @@ export default function HeroSection() {
       radius: Math.random() * 1.8 + 0.6,
       speedY: -(Math.random() * 0.4 + 0.15),
       speedX: (Math.random() - 0.5) * 0.2,
-      opacity: Math.random() * 0.5 + 0.2,
-      color: Math.random() > 0.4 ? '#00C8FF' : '#00E676',
+      opacity: Math.random() * 0.45 + 0.25,
+      color: Math.random() > 0.5 ? '#2EE59D' : Math.random() > 0.5 ? '#60A5FA' : '#C4B5FD',
     }));
 
     let mouseX = -1000;
@@ -106,7 +106,7 @@ export default function HeroSection() {
           playsInline
           preload="auto"
           poster="/banner.jpg"
-          className="w-full h-full object-cover opacity-40 filter saturate-150 contrast-125 scale-105"
+          className="w-full h-full object-cover opacity-20 filter saturate-125 contrast-110 scale-105"
         >
           <source src="/dna.mp4" type="video/mp4" />
         </video>
@@ -116,31 +116,22 @@ export default function HeroSection() {
           ref={canvasRef}
           className="absolute inset-0 w-full h-full pointer-events-none z-[5]"
         />
-
-        {/* Cyber Dark Gradient Overlays for High Legibility */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#090717]/90 via-[#090717]/70 to-[#090717] z-10" />
-        <div className="absolute inset-0 bg-radial-at-c from-transparent via-[#090717]/60 to-[#090717] z-10" />
-        
-        {/* Ambient Neon Glow Orbs */}
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[var(--accent-cyan)]/15 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-[var(--accent-green)]/10 rounded-full blur-3xl pointer-events-none" />
       </div>
 
       {/* Hero Content */}
       <div className="relative z-20 max-w-5xl mx-auto text-center flex flex-col items-center">
-        {/* Central Logo Emblem with Cyber Holographic Frame */}
+        {/* Central Logo Emblem with Soft Neo-Brutalist Card Frame */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
+          initial={{ opacity: 0, scale: 0.85 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.7, delay: 0.1 }}
-          className="relative mb-6 group"
+          transition={{ duration: 0.6, delay: 0.1 }}
+          className="relative mb-6"
         >
-          <div className="absolute -inset-1 rounded-2xl bg-gradient-to-r from-[var(--accent-cyan)] to-[var(--accent-green)] opacity-50 blur group-hover:opacity-80 transition duration-500" />
-          <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl p-1 bg-[#090717]/90 border border-[var(--border-accent)] shadow-2xl overflow-hidden flex items-center justify-center">
+          <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl p-2 bg-white border-2 border-[#141414] shadow-[4px_4px_0px_#141414] overflow-hidden flex items-center justify-center">
             <img
               src="/logo.png"
               alt="Health-O-Tech Emblem"
-              className="w-full h-full object-contain filter drop-shadow-[0_0_12px_rgba(0,200,255,0.6)]"
+              className="w-full h-full object-contain"
             />
           </div>
         </motion.div>
@@ -149,21 +140,27 @@ export default function HeroSection() {
         <motion.h1
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.2 }}
-          className="font-orbitron font-black text-3xl sm:text-5xl md:text-6xl lg:text-7xl tracking-tight text-white mb-6 leading-[1.15]"
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="font-display font-extrabold text-3xl sm:text-5xl md:text-6xl lg:text-7xl tracking-[-0.02em] text-[#141414] mb-6 leading-[1.12]"
         >
-          WHERE <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--accent-cyan)] via-emerald-300 to-[var(--accent-green)] glow-text-cyan">BIOLOGY</span> MEETS{' '}
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--accent-green)] via-cyan-200 to-[var(--accent-cyan)] glow-text-green">TECHNOLOGY</span>
+          WHERE{' '}
+          <span className="inline-block px-3 py-0.5 rounded-2xl bg-[var(--accent-mint)] border-2 border-[#141414] shadow-[4px_4px_0px_#141414]">
+            BIOLOGY
+          </span>{' '}
+          MEETS{' '}
+          <span className="inline-block px-3 py-0.5 rounded-2xl bg-[var(--accent-sky)] border-2 border-[#141414] shadow-[4px_4px_0px_#141414] mt-2 sm:mt-0">
+            TECHNOLOGY
+          </span>
         </motion.h1>
 
         {/* Subtitle / Mission Statement */}
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.3 }}
-          className="font-space text-[var(--text-muted)] text-sm sm:text-base md:text-lg max-w-3xl mx-auto leading-relaxed mb-8 px-4"
+          transition={{ duration: 0.6, delay: 0.3 }}
+          className="font-sans-body text-[var(--text-muted)] font-medium text-sm sm:text-base md:text-lg max-w-3xl mx-auto leading-relaxed mb-8 px-4"
         >
-          Pioneering the next era of digital therapeutics, AI-driven diagnostics, and biomedical systems at VIT Bhopal. 
+          Pioneering the next era of digital therapeutics, AI-driven diagnostics, and biomedical systems at VIT Bhopal.
           We bridge computer science with medical informatics to solve real-world healthcare challenges.
         </motion.p>
 
@@ -171,26 +168,26 @@ export default function HeroSection() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.4 }}
-          className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 w-full"
+          transition={{ duration: 0.6, delay: 0.4 }}
+          className="flex flex-wrap items-center justify-center gap-3.5 sm:gap-4 w-full"
         >
           {/* Explore Domains Button */}
           <button
             type="button"
             onClick={() => smoothScrollTo('domains')}
-            className="group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-gradient-to-r from-[var(--accent-cyan)] to-[var(--accent-green)] text-black font-space font-bold text-sm tracking-wide shadow-[0_0_25px_rgba(0,200,255,0.4)] hover:shadow-[0_0_35px_rgba(0,230,118,0.6)] hover:scale-[1.02] active:scale-95 transition-all cursor-pointer"
+            className="group inline-flex items-center gap-2.5 px-6 py-3.5 nb-pill bg-[var(--accent-mint)] text-[#141414] font-sans-body font-extrabold text-sm tracking-tight nb-interactive cursor-pointer"
           >
-            <Activity className="w-4 h-4 text-black group-hover:rotate-12 transition-transform" />
+            <Activity className="w-4 h-4 text-[#141414] group-hover:rotate-12 transition-transform" />
             <span>Explore Domains</span>
-            <ArrowRight className="w-4 h-4 text-black group-hover:translate-x-1 transition-transform" />
+            <ArrowRight className="w-4 h-4 text-[#141414] group-hover:translate-x-1 transition-transform" />
           </button>
 
           {/* View Org Chart / Team */}
           <Link
             to="/team"
-            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[var(--surface-card)] border border-[var(--border-accent)] text-[var(--text)] font-space font-semibold text-sm hover:border-[var(--accent-cyan)] hover:bg-[var(--surface-alt)] hover:shadow-[var(--glow-cyan)] active:scale-95 transition-all"
+            className="inline-flex items-center gap-2 px-6 py-3.5 nb-pill bg-white text-[#141414] font-sans-body font-bold text-sm nb-interactive"
           >
-            <Users className="w-4 h-4 text-[var(--accent-cyan)]" />
+            <Users className="w-4 h-4 text-[#141414]" />
             <span>Meet The Team</span>
           </Link>
 
@@ -198,9 +195,9 @@ export default function HeroSection() {
           <button
             type="button"
             onClick={() => smoothScrollTo('events')}
-            className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-white/5 border border-white/10 text-[var(--text-muted)] hover:text-white hover:border-white/20 font-space text-sm transition-all cursor-pointer group active:scale-95"
+            className="inline-flex items-center gap-2 px-6 py-3.5 nb-pill bg-[var(--accent-lavender)] text-[#141414] font-sans-body font-bold text-sm nb-interactive cursor-pointer group"
           >
-            <Sparkles className="w-4 h-4 text-[var(--accent-green)] group-hover:rotate-12 transition-transform" />
+            <Sparkles className="w-4 h-4 text-[#141414] group-hover:rotate-12 transition-transform" />
             <span>Club Events</span>
           </button>
         </motion.div>
@@ -209,18 +206,18 @@ export default function HeroSection() {
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 0.8 }}
+          transition={{ duration: 0.8, delay: 0.7 }}
           className="mt-14 flex flex-col items-center gap-2 cursor-pointer group"
           onClick={() => smoothScrollTo('about')}
         >
-          <span className="font-space text-[10px] tracking-[0.25em] text-[var(--text-muted)] uppercase group-hover:text-[var(--accent-cyan)] transition-colors">
+          <span className="font-sans-body text-[11px] font-bold tracking-[0.2em] text-[#141414] uppercase px-3 py-1 rounded-full bg-white border-2 border-[#141414] shadow-[2px_2px_0px_#141414] group-hover:translate-y-0.5 transition-transform">
             Scroll To Discover
           </span>
           <motion.div
             animate={{ y: [0, 6, 0] }}
             transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
           >
-            <ChevronDown className="w-4 h-4 text-[var(--accent-cyan)]" />
+            <ChevronDown className="w-5 h-5 text-[#141414]" />
           </motion.div>
         </motion.div>
       </div>
