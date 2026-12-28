@@ -33,7 +33,7 @@ export default function ScrollToTop() {
           whileTap={{ scale: 0.95 }}
           transition={{ duration: 0.2 }}
           aria-label="Scroll back to top"
-          className="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-2xl bg-[var(--surface-card)]/90 border border-[var(--border-accent)] text-[var(--accent-cyan)] shadow-[0_0_20px_rgba(0,200,255,0.35)] backdrop-blur-xl flex items-center justify-center hover:border-[var(--accent-cyan)] hover:bg-[var(--surface-alt)] transition-[background-color,border-color,box-shadow] duration-200 cursor-pointer group"
+          className="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-full bg-[var(--accent-mint)] border-2 border-[#141414] text-[#141414] shadow-[4px_4px_0px_#141414] flex items-center justify-center nb-interactive cursor-pointer group"
           title="Back to Top"
         >
           <ArrowUp className="w-5 h-5 group-hover:-translate-y-0.5 transition-transform" />

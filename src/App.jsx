@@ -5,8 +5,11 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import HomePage from './pages/Home';
 import ScrollToTop from './components/ScrollToTop';
+import InteractiveDotGrid from './components/ui/InteractiveDotGrid';
 
 const TeamPage = lazy(() => import('./pages/Team'));
+const FacultyPage = lazy(() => import('./pages/Faculty'));
+const ProjectPage = lazy(() => import('./pages/Project'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
 // Automatic reset to top on SPA route changes (or smooth scroll to hash target after route animation)
@@ -57,6 +60,27 @@ function AnimatedRoutes() {
           }
         />
         <Route
+          path="/faculty"
+          element={
+            <motion.div
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.28, ease: 'easeOut' }}
+            >
+              <Suspense
+                fallback={
+                  <div className="min-h-screen flex items-center justify-center font-display font-bold text-xs tracking-wider text-[#141414] animate-pulse">
+                    LOADING HEALTH-O-TECH FACULTY...
+                  </div>
+                }
+              >
+                <FacultyPage />
+              </Suspense>
+            </motion.div>
+          }
+        />
+        <Route
           path="/team"
           element={
             <motion.div
@@ -67,7 +91,7 @@ function AnimatedRoutes() {
             >
               <Suspense
                 fallback={
-                  <div className="min-h-screen flex items-center justify-center font-orbitron text-xs text-[var(--accent-cyan)] animate-pulse">
+                  <div className="min-h-screen flex items-center justify-center font-display font-bold text-xs tracking-wider text-[#141414] animate-pulse">
                     LOADING HEALTH-O-TECH ROSTER...
                   </div>
                 }
@@ -82,6 +106,31 @@ function AnimatedRoutes() {
           element={<Navigate to="/team" replace />}
         />
         <Route
+          path="/projects"
+          element={
+            <motion.div
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.28, ease: 'easeOut' }}
+            >
+              <Suspense
+                fallback={
+                  <div className="min-h-screen flex items-center justify-center font-display font-bold text-xs tracking-wider text-[#141414] animate-pulse">
+                    LOADING TECHNICAL PROJECTS...
+                  </div>
+                }
+              >
+                <ProjectPage />
+              </Suspense>
+            </motion.div>
+          }
+        />
+        <Route
+          path="/project"
+          element={<Navigate to="/projects" replace />}
+        />
+        <Route
           path="*"
           element={
             <motion.div
@@ -92,7 +141,7 @@ function AnimatedRoutes() {
             >
               <Suspense
                 fallback={
-                  <div className="min-h-screen flex items-center justify-center font-orbitron text-xs text-[var(--accent-cyan)] animate-pulse">
+                  <div className="min-h-screen flex items-center justify-center font-display font-bold text-xs tracking-wider text-[#141414] animate-pulse">
                     INITIALIZING BIO-TELEMETRY...
                   </div>
                 }
@@ -111,12 +160,15 @@ export default function App() {
   return (
     <BrowserRouter>
       <ScrollToTopOnRoute />
-      <div className="min-h-screen bg-[var(--bg)] text-[var(--text)] flex flex-col transition-colors duration-300 circuit-bg relative selection:bg-[var(--accent-cyan)] selection:text-black">
+      <div className="min-h-screen bg-[var(--bg)] text-[#141414] flex flex-col polka-bg relative selection:bg-[var(--accent-mint)] selection:text-[#141414]">
+        <InteractiveDotGrid />
         <Navbar />
-        <div className="flex-1">
+        <div className="flex-1 relative z-10">
           <AnimatedRoutes />
         </div>
-        <Footer />
+        <div className="relative z-10">
+          <Footer />
+        </div>
         <ScrollToTop />
       </div>
     </BrowserRouter>
