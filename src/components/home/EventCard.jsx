@@ -1,4 +1,4 @@
-import { Calendar, MapPin, ExternalLink, Sparkles, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Calendar, MapPin, ExternalLink, Sparkles, ChevronLeft, ChevronRight, Users } from 'lucide-react';
 
 export default function EventCard({
   event,
@@ -11,6 +11,8 @@ export default function EventCard({
   onNext,
 }) {
   const currentPhoto = event.photos[activePhotoIdx] || event.photos[0];
+  const hasMultiplePhotos = event.photos.length > 1;
+  const isScrollableStrip = event.photos.length > 4;
 
   return (
     <div className="relative nb-card bg-white p-6 sm:p-8 lg:p-10 overflow-hidden">
@@ -86,9 +88,29 @@ export default function EventCard({
             </p>
 
             {/* Description */}
-            <p className="font-sans-body text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed mb-6">
+            <p className="font-sans-body text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed mb-4">
               {event.desc}
             </p>
+
+            {/* Invited Guests / Partner Institutions (when official invitation poster exists) */}
+            {event.invitedGuests && event.invitedGuests.length > 0 && (
+              <div className="mb-5 p-3.5 rounded-2xl bg-[var(--bg)] border-2 border-[#141414]">
+                <div className="flex items-center gap-1.5 font-display font-extrabold text-[10px] uppercase tracking-wider text-[#141414] mb-2">
+                  <Users className="w-3.5 h-3.5" />
+                  <span>Invited Guests &amp; Partner Institutions</span>
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {event.invitedGuests.map((guest) => (
+                    <span
+                      key={guest}
+                      className="font-sans-body text-[11px] font-bold px-2.5 py-1 rounded-full bg-white border border-[#141414] text-[#141414]"
+                    >
+                      {guest}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
 
             {/* High-Contrast Metric Cards Grid */}
             <div className="grid grid-cols-2 gap-3 mb-6">
@@ -111,20 +133,24 @@ export default function EventCard({
           </div>
 
           {/* Bottom Footnote Hint */}
-          <div className="pt-3 border-t-2 border-[#141414]/15 flex items-center justify-between text-xs text-[var(--text-muted)] font-sans-body">
-            <span className="font-medium">Click photo to open high-resolution gallery</span>
-            <span className="flex items-center gap-1 font-bold text-[10px] text-[#141414] uppercase px-2.5 py-0.5 rounded-full bg-[var(--accent-mint)] border border-[#141414]">
+          <div className="pt-3 border-t-2 border-[#141414]/15 flex items-center justify-between gap-2 text-xs text-[var(--text-muted)] font-sans-body">
+            <span className="font-medium">Click image to open full-resolution view</span>
+            <span
+              className={`flex items-center gap-1 font-bold text-[10px] text-[#141414] uppercase px-2.5 py-0.5 rounded-full border border-[#141414] shrink-0 ${
+                event.status === 'Media Pending' ? 'bg-[var(--accent-amber)]' : 'bg-[var(--accent-mint)]'
+              }`}
+            >
               <Sparkles className="w-3 h-3" />
               {event.status}
             </span>
           </div>
         </div>
 
-        {/* Right Column: Interactive Photo Showcase */}
+        {/* Right Column: Interactive Photo / Poster Showcase */}
         <div className="lg:col-span-6 flex flex-col gap-3">
-          {/* Main Featured Photo Display */}
+          {/* Main Featured Photo / Poster Display */}
           <div
-            className="relative aspect-video rounded-2xl overflow-hidden border-2 border-[#141414] bg-white shadow-[4px_4px_0px_#141414] cursor-pointer group select-none"
+            className="relative aspect-[4/3] sm:aspect-video rounded-2xl overflow-hidden border-2 border-[#141414] bg-[var(--bg)] shadow-[4px_4px_0px_#141414] cursor-pointer group select-none"
             onClick={() => onOpenLightbox(currentPhoto.src)}
           >
             <img
@@ -132,7 +158,11 @@ export default function EventCard({
               alt={currentPhoto.caption}
               loading="lazy"
               decoding="async"
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              className={`w-full h-full transition-transform duration-500 ${
+                currentPhoto.isPoster
+                  ? 'object-contain pt-2 pb-12 px-2 group-hover:scale-[1.03]'
+                  : 'object-cover group-hover:scale-105'
+              }`}
             />
             {/* Caption Bar */}
             <div className="absolute bottom-0 inset-x-0 bg-white/95 border-t-2 border-[#141414] px-4 py-2.5">
@@ -147,33 +177,49 @@ export default function EventCard({
             </div>
           </div>
 
-          {/* Thumbnails Row */}
-          <div className="grid grid-cols-4 gap-2.5">
-            {event.photos.map((photo, pIdx) => {
-              const isActive = activePhotoIdx === pIdx;
-              return (
-                <button
-                  key={photo.src}
-                  type="button"
-                  onClick={() => onSelectPhoto(pIdx)}
-                  className={`relative aspect-video rounded-xl overflow-hidden border-2 border-[#141414] cursor-pointer transition-transform duration-150 ${
-                    isActive
-                      ? 'shadow-[3px_3px_0px_#141414] -translate-y-0.5 ring-2 ring-[#141414]'
-                      : 'opacity-65 hover:opacity-100 shadow-[2px_2px_0px_#141414]'
-                  }`}
-                  title={photo.caption}
-                >
-                  <img
-                    src={photo.src}
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-full object-cover"
-                  />
-                </button>
-              );
-            })}
-          </div>
+          {/* Thumbnails Row (adaptive layout for 2–4 or scrollable strip for >4) */}
+          {hasMultiplePhotos && (
+            <div
+              className={
+                isScrollableStrip
+                  ? 'flex gap-2.5 overflow-x-auto pb-1.5'
+                  : `grid gap-2.5 ${
+                      event.photos.length === 2
+                        ? 'grid-cols-2'
+                        : event.photos.length === 3
+                        ? 'grid-cols-3'
+                        : 'grid-cols-4'
+                    }`
+              }
+            >
+              {event.photos.map((photo, pIdx) => {
+                const isActive = activePhotoIdx === pIdx;
+                return (
+                  <button
+                    key={photo.src}
+                    type="button"
+                    onClick={() => onSelectPhoto(pIdx)}
+                    className={`relative aspect-video rounded-xl overflow-hidden border-2 border-[#141414] bg-[var(--bg)] cursor-pointer transition-transform duration-150 ${
+                      isScrollableStrip ? 'w-24 shrink-0' : ''
+                    } ${
+                      isActive
+                        ? 'shadow-[3px_3px_0px_#141414] -translate-y-0.5 ring-2 ring-[#141414]'
+                        : 'opacity-65 hover:opacity-100 shadow-[2px_2px_0px_#141414]'
+                    }`}
+                    title={photo.caption}
+                  >
+                    <img
+                      src={photo.src}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      className={`w-full h-full ${photo.isPoster ? 'object-contain p-0.5' : 'object-cover'}`}
+                    />
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </div>
       </div>
     </div>

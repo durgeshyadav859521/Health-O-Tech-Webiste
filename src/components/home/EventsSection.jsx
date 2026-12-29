@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X } from 'lucide-react';
 import EventCard from './EventCard';
+import { EVENTS_DATA } from '../../lib/eventsData';
 
 export default function EventsSection() {
   const [activeEventIdx, setActiveEventIdx] = useState(0);
@@ -9,163 +10,24 @@ export default function EventsSection() {
   const [activePhotoByEvent, setActivePhotoByEvent] = useState({});
   const [previewPhoto, setPreviewPhoto] = useState(null);
 
-  const eventsData = [
-    {
-      id: 'run-riot-26',
-      title: 'RUN RIOT',
-      edition: "'26",
-      subtitle: 'The Annual Fitness Sprint & Health Awareness Marathon',
-      date: 'April 2026',
-      location: 'VIT Bhopal Campus',
-      type: 'Flagship Event',
-      status: 'Completed',
-      accentColor: '#2EE59D',
-      accentBg: 'bg-[var(--accent-mint)]',
-      badgeClass: 'bg-[var(--accent-mint)] text-[#141414]',
-      desc: 'Organized by Health-O-Tech in April 2026, Run Riot brought together over 500+ enthusiastic runners across certified 5K and 10K campus tracks, blending endurance sports with real-time biometric tracking demos, hydration checkpoints, and health assessments.',
-      metrics: [
-        { value: '500+', label: 'Runners & Sprinters' },
-        { value: '5K & 10K', label: 'Certified Tracks' },
-        { value: '100%', label: 'Telemetry Monitored' },
-        { value: '₹50K+', label: 'Prizes & Medals' },
-      ],
-      photos: [
-        { src: '/events/run-riot-26/run1.jpg', caption: "Run Riot '26 Opening Ceremony & Flag-Off" },
-        { src: '/events/run-riot-26/run2.jpg', caption: 'Students & Faculty Marathon Participants Sprinting' },
-        { src: '/events/run-riot-26/run3.jpg', caption: 'Health Tech Wellness & Hydration Checkpoint' },
-        { src: '/events/run-riot-26/run4.jpg', caption: 'Award Ceremony & Commemorative Finisher Medals' },
-      ],
-    },
-    {
-      id: 'medhack-25',
-      title: 'MEDHACK',
-      edition: "'25",
-      subtitle: 'National 36-Hour Clinical AI & Diagnostics Hackathon',
-      date: 'November 2025',
-      location: 'VIT Bhopal Auditorium',
-      type: 'National Hackathon',
-      status: 'Completed',
-      accentColor: '#60A5FA',
-      accentBg: 'bg-[var(--accent-sky)]',
-      badgeClass: 'bg-[var(--accent-sky)] text-[#141414]',
-      desc: 'A high-intensity 36-hour hackathon where 60+ collegiate teams engineered edge-AI diagnostic models, automated triage assistants, and predictive radiology pipelines using real-world anonymized healthcare datasets.',
-      metrics: [
-        { value: '60+', label: 'Collegiate Teams' },
-        { value: '36 Hrs', label: 'Continuous Sprint' },
-        { value: '15+', label: 'Clinical Datasets' },
-        { value: '₹1 Lakh', label: 'Total Prize Pool' },
-      ],
-      photos: [
-        {
-          src: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&q=80&w=800',
-          caption: "MedHack '25 Overnight Prototype Hacking Sprint",
-        },
-        {
-          src: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&q=80&w=800',
-          caption: 'Clinical Data Modeling & Model Performance Evaluation',
-        },
-        {
-          src: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&q=80&w=800',
-          caption: 'Project Demonstration to Jury of Physicians & Tech Leads',
-        },
-        {
-          src: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=800',
-          caption: 'Top 3 Winning Innovations Announced at Grand Finale',
-        },
-      ],
-    },
-    {
-      id: 'biosignals-bootcamp',
-      title: 'BIO-SIGNALS',
-      edition: "'26",
-      subtitle: 'Hands-on ECG Hardware & Wearable Telemetry Workshop',
-      date: 'January 2026',
-      location: 'Embedded Systems Lab',
-      type: 'Hands-on Bootcamp',
-      status: 'Completed',
-      accentColor: '#2EE59D',
-      accentBg: 'bg-[var(--accent-mint)]',
-      badgeClass: 'bg-[var(--accent-mint)] text-[#141414]',
-      desc: 'An immersive hands-on engineering lab where 120+ student developers wired AD8232 heart rate sensor shields to ESP32 and Arduino microcontrollers, calibrating analog biological signals into clean digital waveforms.',
-      metrics: [
-        { value: '120+', label: 'Student Builders' },
-        { value: '40+', label: 'Hardware Kits' },
-        { value: '100%', label: 'Hands-on Assembling' },
-        { value: 'ESP32', label: 'Telemetry Nodes' },
-      ],
-      photos: [
-        {
-          src: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&q=80&w=800',
-          caption: 'Real-time Cardiac Waveform Calibration on Digital Oscilloscope',
-        },
-        {
-          src: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=800',
-          caption: 'Assembling Analog Front-End Electrodes & Microcontroller Bridges',
-        },
-        {
-          src: 'https://images.unsplash.com/photo-1581092335397-9583fe92d232?auto=format&fit=crop&q=80&w=800',
-          caption: 'Students Debugging Microcontroller Code in Embedded Lab',
-        },
-        {
-          src: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=800',
-          caption: 'Live Telemetry Testing with Wireless Bluetooth Data Stream',
-        },
-      ],
-    },
-    {
-      id: 'digital-therapeutics',
-      title: 'DIGITAL THERAPEUTICS',
-      edition: "'26",
-      subtitle: 'National Health-Tech Symposium & Clinical Panels',
-      date: 'February 2026',
-      location: 'Virtual & Campus Hybrid',
-      type: 'Keynote & Panel',
-      status: 'Completed',
-      accentColor: '#C4B5FD',
-      accentBg: 'bg-[var(--accent-lavender)]',
-      badgeClass: 'bg-[var(--accent-lavender)] text-[#141414]',
-      desc: 'A landmark hybrid conference featuring distinguished talks from medical informatics researchers, hospital administrators, and bioengineering leads exploring the future of patient care, ethical AI guidelines, and academic publications.',
-      metrics: [
-        { value: '400+', label: 'Registered Delegates' },
-        { value: '12', label: 'Keynote Speakers' },
-        { value: '5', label: 'Clinical Expert Panels' },
-        { value: 'Hybrid', label: 'Campus & Global Stream' },
-      ],
-      photos: [
-        {
-          src: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&q=80&w=800',
-          caption: 'Opening Keynote Address on Digital Therapeutics Transformation',
-        },
-        {
-          src: 'https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&q=80&w=800',
-          caption: 'Physicians & Engineers Panel on AI Ethics in Diagnostics',
-        },
-        {
-          src: 'https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&q=80&w=800',
-          caption: 'Healthcare Exhibition Hall & Academic Paper Presentations',
-        },
-        {
-          src: 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&q=80&w=800',
-          caption: 'Interactive Q&A Session with Visiting Health-Tech Founders',
-        },
-      ],
-    },
-  ];
+  const totalEvents = EVENTS_DATA.length;
 
-  const totalEvents = eventsData.length;
+  const paginate = useCallback(
+    (newDirection) => {
+      setDirection(newDirection);
+      setActiveEventIdx((prev) => (prev + newDirection + totalEvents) % totalEvents);
+    },
+    [totalEvents]
+  );
 
-  const paginate = useCallback((newDirection) => {
-    setDirection(newDirection);
-    setActiveEventIdx((prev) => (prev + newDirection + totalEvents) % totalEvents);
-  }, [totalEvents]);
-
-  // 7-Second Automatic Progression Timer (resets automatically when activeEventIdx changes)
+  // 7-Second Automatic Progression Timer (resets when user switches event or opens lightbox)
   useEffect(() => {
+    if (previewPhoto) return undefined;
     const timer = setInterval(() => {
       paginate(1);
     }, 7000);
     return () => clearInterval(timer);
-  }, [activeEventIdx, paginate]);
+  }, [activeEventIdx, previewPhoto, paginate]);
 
   // Touch & Mouse Drag / Swipe Handler
   const handleDragEnd = (e, { offset, velocity }) => {
@@ -176,7 +38,7 @@ export default function EventsSection() {
     }
   };
 
-  const currentEvent = eventsData[activeEventIdx];
+  const currentEvent = EVENTS_DATA[activeEventIdx];
   const currentPhotoIdx = activePhotoByEvent[currentEvent.id] || 0;
 
   const handleSelectPhoto = (pIdx) => {
@@ -238,8 +100,33 @@ export default function EventsSection() {
           transition={{ duration: 0.6, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
           className="font-sans-body text-[var(--text-muted)] font-medium text-sm sm:text-base leading-relaxed"
         >
-          From campus health marathons to national med-tech hackathons, explore our signature events with live swipe &amp; card controls.
+          Ordered from latest to earliest — explore our marathons, awareness seminars, hackathons, and flagship sessions at VIT Bhopal.
         </motion.p>
+      </div>
+
+      {/* Quick Jump Pills (Newest → Oldest) */}
+      <div className="flex flex-wrap items-center justify-center gap-2 mb-6">
+        {EVENTS_DATA.map((ev, idx) => {
+          const isActive = idx === activeEventIdx;
+          return (
+            <button
+              key={ev.id}
+              type="button"
+              onClick={() => {
+                setDirection(idx > activeEventIdx ? 1 : -1);
+                setActiveEventIdx(idx);
+              }}
+              className={`font-sans-body text-[11px] font-bold px-3 py-1 rounded-full border-2 border-[#141414] cursor-pointer transition-[background-color,box-shadow,transform] duration-150 ${
+                isActive
+                  ? 'shadow-[2px_2px_0px_#141414] -translate-y-0.5 text-[#141414]'
+                  : 'bg-white text-[var(--text-muted)] hover:text-[#141414]'
+              }`}
+              style={isActive ? { backgroundColor: ev.accentColor } : undefined}
+            >
+              {ev.title} {ev.edition}
+            </button>
+          );
+        })}
       </div>
 
       {/* ========================================================================= */}
@@ -284,18 +171,22 @@ export default function EventsSection() {
             className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4"
             onClick={() => setPreviewPhoto(null)}
           >
-            <div className="relative max-w-4xl w-full max-h-[90vh] flex flex-col items-center">
+            <div
+              className="relative max-w-4xl w-full max-h-[90vh] flex flex-col items-center"
+              onClick={(e) => e.stopPropagation()}
+            >
               <button
                 type="button"
                 onClick={() => setPreviewPhoto(null)}
                 className="absolute -top-12 right-0 p-2 rounded-full bg-white border-2 border-[#141414] text-[#141414] shadow-[2px_2px_0px_#141414] nb-interactive-sm cursor-pointer"
+                aria-label="Close Preview"
               >
                 <X className="w-5 h-5" />
               </button>
               <img
                 src={previewPhoto}
                 alt="Enlarged Event Preview"
-                className="w-full h-auto max-h-[80vh] object-contain rounded-2xl border-2 border-[#141414] shadow-[6px_6px_0px_#141414] bg-white"
+                className="w-full h-auto max-h-[82vh] object-contain rounded-2xl border-2 border-[#141414] shadow-[6px_6px_0px_#141414] bg-white"
               />
             </div>
           </motion.div>
