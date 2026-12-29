@@ -54,3 +54,8 @@ src/components/home/StatsBar.jsx
 # Legacy dark theme CSS (kept locally, untracked)
 src/index.css
 
+# Raw event & faculty source archives (contain unoptimized media & internal files/PII)
+Events/
+events-organized/
+facultyDetails/
+
