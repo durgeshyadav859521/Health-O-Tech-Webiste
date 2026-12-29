@@ -1,28 +1,6 @@
 import { motion } from 'framer-motion';
-import { ShieldCheck, Cpu, Dna, Activity } from 'lucide-react';
 
 export default function AboutSection() {
-  const pillars = [
-    {
-      icon: Dna,
-      title: 'Biomedical & Genomics',
-      desc: 'Exploring computational biology, sequence alignment algorithms, and biomedical signal processing.',
-      iconBg: 'bg-[var(--accent-sky)]',
-    },
-    {
-      icon: Cpu,
-      title: 'AI Diagnostics & Informatics',
-      desc: 'Developing deep learning neural networks for medical imaging, pathology classification, and EHR systems.',
-      iconBg: 'bg-[var(--accent-mint)]',
-    },
-    {
-      icon: Activity,
-      title: 'IoT & Telemedicine Devices',
-      desc: 'Prototyping embedded smart wearable monitors, patient telemetry, and low-latency health alert nodes.',
-      iconBg: 'bg-[var(--accent-lavender)]',
-    },
-  ];
-
   return (
     <section id="about" className="relative py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto overflow-hidden">
       {/* Section Header */}
@@ -30,81 +8,70 @@ export default function AboutSection() {
         <motion.h2
           initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
+          viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
           className="font-display font-extrabold text-2xl sm:text-4xl lg:text-5xl text-[#141414] tracking-[-0.02em] mb-4"
         >
-          Pioneering{' '}
+          About{' '}
           <span className="inline-block px-2.5 py-0.5 rounded-xl bg-[var(--accent-mint)] border-2 border-[#141414] shadow-[3px_3px_0px_#141414]">
-            Health Informatics
+            Health-O-Tech
           </span>
         </motion.h2>
 
         <motion.p
           initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
+          viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.6, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
           className="font-sans-body text-[var(--text-muted)] font-medium text-sm sm:text-base leading-relaxed"
         >
-          Health-O-Tech (HOT) is VIT Bhopal's premier technical club dedicated to the confluence of clinical medicine, computer science, and bio-engineering.
+          VIT Bhopal University&apos;s Health Informatics Club — bringing medicine, computing, and community well-being together.
         </motion.p>
       </div>
 
-      {/* 2-Column Layout: Pillars on Left, Official Banner on Right */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-        
-        {/* Left Column: Pillars */}
-        <div className="lg:col-span-6 flex flex-col gap-4">
-          {pillars.map((pillar, idx) => {
-            const Icon = pillar.icon;
-            return (
-              <motion.div
-                key={pillar.title}
-                initial={{ opacity: 0, x: -30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{ duration: 0.55, delay: 0.1 + idx * 0.12, ease: [0.16, 1, 0.3, 1] }}
-                className="p-5 nb-card nb-interactive group"
-              >
-                <div className="flex items-start gap-4">
-                  <div className={`w-12 h-12 nb-icon-circle ${pillar.iconBg} text-[#141414] flex items-center justify-center shrink-0`}>
-                    <Icon className="w-6 h-6" />
-                  </div>
-                  <div>
-                    <h3 className="font-display font-extrabold text-base sm:text-lg text-[#141414] mb-1">
-                      {pillar.title}
-                    </h3>
-                    <p className="font-sans-body text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
-                      {pillar.desc}
-                    </p>
-                  </div>
-                </div>
-              </motion.div>
-            );
-          })}
+      {/* 2-Column Layout: Clean Editorial Text on Left, Official Banner on Right */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        {/* Left Column: Simple Headings & Paragraphs (no boxed cards) */}
+        <motion.div
+          initial={{ opacity: 0, x: -28 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, margin: '-60px' }}
+          transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+          className="lg:col-span-6 space-y-6"
+        >
+          <div>
+            <h3 className="font-display font-extrabold text-lg sm:text-xl text-[#141414] mb-2">
+              Who We Are
+            </h3>
+            <p className="font-sans-body text-sm sm:text-[15px] text-[var(--text-muted)] leading-relaxed">
+              Health-O-Tech (HOT) is the official student-led Health Informatics club at VIT Bhopal University. We bring together students across computing, artificial intelligence, biotechnology, and health sciences who want to use technology to solve real-world healthcare and wellness challenges.
+            </p>
+          </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.5, delay: 0.45 }}
-            className="p-4 nb-card-sm bg-[var(--accent-lavender)]/45 flex items-center gap-3 mt-1"
-          >
-            <div className="w-8 h-8 nb-icon-circle bg-[var(--accent-mint)] flex items-center justify-center shrink-0">
-              <ShieldCheck className="w-4 h-4 text-[#141414]" />
-            </div>
-            <span className="font-sans-body text-xs font-semibold text-[#141414]">
-              Active student research group affiliated with healthcare hackathons and medical innovation challenges.
-            </span>
-          </motion.div>
-        </div>
+          <div>
+            <h3 className="font-display font-extrabold text-lg sm:text-xl text-[#141414] mb-2">
+              Why It Was Established
+            </h3>
+            <p className="font-sans-body text-sm sm:text-[15px] text-[var(--text-muted)] leading-relaxed">
+              Healthcare innovation rarely happens in isolation. The club was established to bridge the gap between classroom theory and practical impact — giving students a dedicated space to build health-tech prototypes, explore clinical AI and analytics, engage with doctors and researchers, and champion public health awareness across campus through marathons, seminars, medical camps, and hackathons.
+            </p>
+          </div>
+
+          <div>
+            <h3 className="font-display font-extrabold text-lg sm:text-xl text-[#141414] mb-2">
+              When It Was Established
+            </h3>
+            <p className="font-sans-body text-sm sm:text-[15px] text-[var(--text-muted)] leading-relaxed">
+              Health-O-Tech was established at VIT Bhopal University and has been actively hosting campus-wide initiatives documented since early 2023 — growing from awareness drives like World Health Day and National Doctor&apos;s Day into flagship speaker sessions, AdVITya technical competitions, GenAI healthcare hackathons, and annual fitness marathons.
+            </p>
+          </div>
+        </motion.div>
 
         {/* Right Column: Official Club Banner */}
         <motion.div
           initial={{ opacity: 0, x: 40 }}
           whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
+          viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.65, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
           className="lg:col-span-6 relative group"
         >
@@ -132,7 +99,6 @@ export default function AboutSection() {
             </div>
           </div>
         </motion.div>
-
       </div>
     </section>
   );
