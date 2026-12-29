@@ -1,66 +1,66 @@
 import { motion } from 'framer-motion';
-import { 
-  BrainCircuit, 
-  Activity, 
-  Dna, 
-  Database, 
-  Bot, 
-  Glasses 
+import {
+  BrainCircuit,
+  HeartPulse,
+  HandHeart,
+  Database,
+  Cpu,
+  Mic,
 } from 'lucide-react';
 
 export default function DomainsSection() {
   const domains = [
     {
       icon: BrainCircuit,
-      title: 'AI & Diagnostics',
-      tagline: 'Deep Learning & Medical Imaging',
-      desc: 'Developing CNN and Vision Transformer models for MRI/CT scans, dermatological lesion segmentation, and automated radiology reports.',
-      tags: ['PyTorch', 'TensorFlow', 'MONAI', 'Computer Vision'],
+      title: 'Generative AI & Health Analytics',
+      tagline: 'Clinical ML & Data Visualization',
+      desc: 'Building generative AI solutions, predictive healthcare models, and Python data-visualization pipelines—championed through hackathons like Hack4Health and GenesisX.',
+      tags: ['GenAI', 'Healthcare Analytics', 'Python', 'Model Optimization'],
       iconBg: 'bg-[var(--accent-sky)]',
       tagBg: 'bg-[var(--accent-sky)]/25',
     },
     {
-      icon: Activity,
-      title: 'IoT & Bio-Sensors',
-      tagline: 'Real-time Telemetry & Wearables',
-      desc: 'Engineering low-power embedded circuits, PPG heart rate trackers, ECG acquisition nodes, and MQTT-driven remote patient monitoring.',
-      tags: ['ESP32', 'BLE / Zigbee', 'Bio-Sensors', 'FreeRTOS'],
+      icon: HeartPulse,
+      title: 'Public Health & Wellness Drives',
+      tagline: 'Preventive Care & Fitness Initiatives',
+      desc: "Organizing campus-wide marathons, medical check-up camps, and hospital collaborations—from Run Riot and World Health Day runs to National Doctor's Day camps.",
+      tags: ['Run Riot', 'Health Camps', 'CardioQuest', 'Preventive Care'],
       iconBg: 'bg-[var(--accent-mint)]',
       tagBg: 'bg-[var(--accent-mint)]/30',
     },
     {
-      icon: Dna,
-      title: 'Genomics & Bio-Info',
-      tagline: 'Computational DNA Analysis',
-      desc: 'Investigating genome sequence alignment, CRISPR off-target predictive scoring, structural protein folding, and transcriptomic pipelines.',
-      tags: ['Biopython', 'AlphaFold', 'BLAST', 'Genomics'],
+      icon: HandHeart,
+      title: 'Mental Health & Disease Awareness',
+      tagline: 'Empathy-Driven Community Outreach',
+      desc: 'Bridging medical facts with human stories through expert seminars and interactive campaigns like REVIVE (World Mental Health Day) and The Wall of Hope (World Cancer Day).',
+      tags: ['REVIVE', 'Cancer Awareness', 'JNCHRC', 'Counseling'],
       iconBg: 'bg-[var(--accent-lavender)]',
       tagBg: 'bg-[var(--accent-lavender)]/35',
     },
     {
       icon: Database,
-      title: 'Health Informatics & EHR',
-      tagline: 'Clinical Data Interoperability',
-      desc: 'Architecting secure FHIR/HL7 compliant healthcare databases, automated electronic health records, and privacy-preserving federated clinical data.',
-      tags: ['FHIR / HL7', 'PostgreSQL', 'HIPAA Compliance', 'Supabase'],
+      title: 'Health Informatics & Bio-Systems',
+      tagline: 'Clinical Knowledge & Bio-Telemetry',
+      desc: 'Exploring electronic health systems, physiological data interpretation, and biomedical problem-solving across academic tracks and competitions like Cardiathon.',
+      tags: ['Health Informatics', 'BHI Track', 'Clinical Data', 'Bio-Signals'],
       iconBg: 'bg-[var(--accent-amber)]',
       tagBg: 'bg-[var(--accent-amber)]/35',
     },
     {
-      icon: Bot,
-      title: 'Robotics & Prosthetics',
-      tagline: 'Mechatronics for Healthcare',
-      desc: 'Designing assistive robotic exoskeletons, EMG-controlled myoelectric prosthetic hands, and precision surgical calibration platforms.',
-      tags: ['ROS 2', 'CAD / 3D Print', 'Actuators', 'Kinematics'],
+      icon: Cpu,
+      title: 'MedTech Hackathons & Ideathons',
+      tagline: 'Rapid Prototyping & Problem Solving',
+      desc: "Hosting competitive 24-hour coding sprints, healthcare ideathons, and multi-round analytical challenges including AdVITya's GenesisX, Tech Siege, and CardioQuest.",
+      tags: ['Hack4Health', 'GenesisX', 'Tech Siege', 'Ideathons'],
       iconBg: 'bg-[var(--accent-rose)]',
       tagBg: 'bg-[var(--accent-rose)]/35',
     },
     {
-      icon: Glasses,
-      title: 'AR/VR & Digital Therapy',
-      tagline: 'Immersive Medical Simulations',
-      desc: 'Crafting interactive virtual anatomical simulations for medical student training, neuro-rehabilitation games, and surgical 3D spatial planning.',
-      tags: ['Unity 3D', 'WebXR', 'Spatial Audio', 'Haptics'],
+      icon: Mic,
+      title: 'Industry & Startup Conclaves',
+      tagline: 'Leadership, Mentorship & Ecosystem',
+      desc: "Connecting students with health-tech founders, clinicians, and tech educators—featuring flagship sessions like PULSE 1.0 and Shark Tank India's DigiQure.",
+      tags: ['PULSE 1.0', 'DigiQure', 'Hospital Panels', 'Career Guidance'],
       iconBg: 'bg-[var(--accent-sky)]',
       tagBg: 'bg-[var(--accent-sky)]/25',
     },
@@ -111,7 +111,7 @@ export default function DomainsSection() {
           transition={{ duration: 0.6, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
           className="font-sans-body text-[var(--text-muted)] font-medium text-sm sm:text-base leading-relaxed"
         >
-          Specialized technological divisions where our core teams ideate, research, develop prototypes, and compete.
+          Specialized technical and health-impact divisions where our teams build AI solutions, host hackathons, and lead campus wellness initiatives.
         </motion.p>
       </div>
 
