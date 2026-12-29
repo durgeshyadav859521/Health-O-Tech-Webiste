@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" width="900" height="1200">
+  <rect width="900" height="1200" fill="#F8F5EE"/>
+  <rect x="36" y="36" width="828" height="1128" rx="32" fill="#FFFFFF" stroke="#141414" stroke-width="6"/>
+  <rect x="36" y="36" width="828" height="160" rx="28" fill="#2EE59D" stroke="#141414" stroke-width="6"/>
+  <rect x="36" y="160" width="828" height="36" fill="#2EE59D"/>
+  <line x1="36" y1="196" x2="864" y2="196" stroke="#141414" stroke-width="6"/>
+
+  <text x="450" y="128" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="30" fill="#141414" letter-spacing="4">HEALTH-O-TECH • VIT BHOPAL</text>
+
+  <rect x="275" y="268" width="350" height="58" rx="29" fill="#60A5FA" stroke="#141414" stroke-width="4"/>
+  <text x="450" y="306" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="22" fill="#141414" letter-spacing="2">APRIL 7, 2025</text>
+
+  <text x="450" y="458" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="68" fill="#141414">WORLD</text>
+  <text x="450" y="538" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="68" fill="#141414">HEALTH DAY</text>
+  <text x="450" y="618" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="60" fill="#141414">MARATHON</text>
+
+  <rect x="190" y="668" width="520" height="64" rx="16" fill="#FDE68A" stroke="#141414" stroke-width="4"/>
+  <text x="450" y="709" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="24" fill="#141414">Healthy Beginnings, Hopeful Futures</text>
+
+  <rect x="140" y="796" width="620" height="170" rx="24" fill="#F8F5EE" stroke="#141414" stroke-width="4" stroke-dasharray="14 10"/>
+  <text x="450" y="868" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="26" fill="#141414">Poster &amp; Event Photos</text>
+  <text x="450" y="914" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="22" fill="#525252">Coming Soon (Placeholder)</text>
+
+  <text x="450" y="1062" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="24" fill="#141414">6:30 AM – 7:30 AM  •  Lab Complex</text>
+  <text x="450" y="1106" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="20" fill="#525252">Campus Wellness Initiative</text>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" width="900" height="1200">
+  <rect width="900" height="1200" fill="#F8F5EE"/>
+  <rect x="36" y="36" width="828" height="1128" rx="32" fill="#FFFFFF" stroke="#141414" stroke-width="6"/>
+  <rect x="36" y="36" width="828" height="160" rx="28" fill="#C4B5FD" stroke="#141414" stroke-width="6"/>
+  <rect x="36" y="160" width="828" height="36" fill="#C4B5FD"/>
+  <line x1="36" y1="196" x2="864" y2="196" stroke="#141414" stroke-width="6"/>
+
+  <text x="450" y="128" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="28" fill="#141414" letter-spacing="3">HEALTH-O-TECH  ×  JNCHRC</text>
+
+  <rect x="255" y="268" width="390" height="58" rx="29" fill="#2EE59D" stroke="#141414" stroke-width="4"/>
+  <text x="450" y="306" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="22" fill="#141414" letter-spacing="2">FEBRUARY 5, 2026</text>
+
+  <text x="450" y="446" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="34" fill="#525252" letter-spacing="2">WORLD CANCER DAY SEMINAR</text>
+  <text x="450" y="542" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="70" fill="#141414">“THE WALL</text>
+  <text x="450" y="626" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="70" fill="#141414">OF HOPE”</text>
+
+  <rect x="150" y="674" width="600" height="64" rx="16" fill="#60A5FA" stroke="#141414" stroke-width="4"/>
+  <text x="450" y="715" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="22" fill="#141414">Awareness Seminar &amp; Survivor Stories</text>
+
+  <rect x="140" y="796" width="620" height="170" rx="24" fill="#F8F5EE" stroke="#141414" stroke-width="4" stroke-dasharray="14 10"/>
+  <text x="450" y="868" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="26" fill="#141414">Poster &amp; Event Photos</text>
+  <text x="450" y="914" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="22" fill="#525252">Coming Soon (Placeholder)</text>
+
+  <text x="450" y="1062" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="23" fill="#141414">2:00 PM – 5:00 PM  •  AB-02 Auditorium 2</text>
+  <text x="450" y="1106" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="19" fill="#525252">In collaboration with Jawaharlal Nehru Cancer Hospital</text>
+</svg>
