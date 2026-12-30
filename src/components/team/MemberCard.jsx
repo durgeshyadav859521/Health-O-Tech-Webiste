@@ -1,11 +1,18 @@
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { ChevronRight } from 'lucide-react';
-import { LEVEL_CONFIG } from '../../lib/teamData';
+import { LEVEL_CONFIG, getMemberPhotoCandidates } from '../../lib/teamData';
 
 export default function MemberCard({ member, onClick }) {
-  const [imageError, setImageError] = useState(false);
+  const [fallbackState, setFallbackState] = useState({ url: member.photo_url, idx: 0 });
   const config = LEVEL_CONFIG[member.level] || LEVEL_CONFIG[5];
   const IconComponent = config.icon;
+
+  const photoCandidates = useMemo(
+    () => getMemberPhotoCandidates(member.photo_url, 240),
+    [member.photo_url]
+  );
+  const attemptIdx = fallbackState.url === member.photo_url ? fallbackState.idx : 0;
+  const activePhotoUrl = photoCandidates[attemptIdx] || '';
 
   const isExecutive = member.level <= 2;
   const isLead = member.level === 4;
@@ -13,8 +20,8 @@ export default function MemberCard({ member, onClick }) {
   const photoSize = isExecutive
     ? "w-12 h-12 sm:w-14 sm:h-14"
     : isLead
-    ? "w-11 h-11"
-    : "w-9 h-9";
+      ? "w-11 h-11"
+      : "w-9 h-9";
 
   return (
     <button
@@ -27,11 +34,14 @@ export default function MemberCard({ member, onClick }) {
         <div
           className={`${photoSize} relative rounded-xl overflow-hidden border-2 border-[#141414] bg-[var(--bg)] flex items-center justify-center shadow-[2px_2px_0px_#141414]`}
         >
-          {member.photo_url && !imageError ? (
+          {activePhotoUrl ? (
             <img
-              src={member.photo_url}
+              src={activePhotoUrl}
               alt={member.name}
-              onError={() => setImageError(true)}
+              referrerPolicy="no-referrer"
+              onError={() =>
+                setFallbackState({ url: member.photo_url, idx: attemptIdx + 1 })
+              }
               className="w-full h-full object-cover"
               loading="lazy"
             />
@@ -39,11 +49,11 @@ export default function MemberCard({ member, onClick }) {
             <div className="w-full h-full flex items-center justify-center bg-[var(--accent-mint)] text-[#141414] font-extrabold text-sm">
               {member.name
                 ? member.name
-                    .split(' ')
-                    .map((n) => n[0])
-                    .join('')
-                    .slice(0, 2)
-                    .toUpperCase()
+                  .split(' ')
+                  .map((n) => n[0])
+                  .join('')
+                  .slice(0, 2)
+                  .toUpperCase()
                 : 'U'}
             </div>
           )}

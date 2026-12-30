@@ -266,7 +266,7 @@ export default function TeamPage() {
           /* ========================================================== */
           <div className="w-full max-w-6xl px-1 pt-2 pb-6">
             {/* Quick Department Filter Pills */}
-            <div className="flex items-center gap-2 overflow-x-auto pb-3 mb-6 select-none">
+            <div className="flex flex-wrap items-center justify-center gap-2 pb-2 mb-6 select-none">
               <button
                 type="button"
                 onClick={() => setMobileDeptFilter('ALL')}

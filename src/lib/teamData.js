@@ -603,16 +603,47 @@ export const INITIAL_TEAM_MEMBERS = [
 ];
 
 /**
- * Resolves raw Google Drive sharing or view links into direct, high-speed CDN image URLs.
+ * Extracts a Google Drive file ID from common sharing/view/direct URL formats.
+ * Returns empty string for folder links (/drive/folders/...) since folders cannot render in <img>.
  */
-export function convertGoogleDriveUrl(url) {
+export function extractGoogleDriveFileId(url) {
   if (!url) return '';
   const str = String(url).trim();
+  if (/\/drive\/folders\//i.test(str)) return '';
   const match = str.match(/(?:id=|\/d\/|file\/d\/)([a-zA-Z0-9_-]{20,})/i);
-  if (match && match[1]) {
-    return `https://lh3.googleusercontent.com/d/${match[1]}`;
+  return match && match[1] ? match[1] : '';
+}
+
+/**
+ * Resolves raw Google Drive sharing or view links into direct, resized CDN image URLs.
+ */
+export function convertGoogleDriveUrl(url, size = 600) {
+  if (!url) return '';
+  const str = String(url).trim();
+  const fileId = extractGoogleDriveFileId(str);
+  if (fileId) {
+    return `https://lh3.googleusercontent.com/d/${fileId}=w${size}`;
   }
   return str;
+}
+
+/**
+ * Returns an ordered list of image URL candidates for reliable rendering across Google Drive endpoints.
+ * Falls back from resized lh3 CDN -> Drive thumbnail endpoint -> raw lh3 CDN if one is throttled or blocked.
+ */
+export function getMemberPhotoCandidates(url, size = 600) {
+  if (!url) return [];
+  const str = String(url).trim();
+  if (/\/drive\/folders\//i.test(str)) return [];
+  const fileId = extractGoogleDriveFileId(str);
+  if (fileId) {
+    return [
+      `https://lh3.googleusercontent.com/d/${fileId}=w${size}`,
+      `https://drive.google.com/thumbnail?id=${fileId}&sz=w${size}`,
+      `https://lh3.googleusercontent.com/d/${fileId}`,
+    ];
+  }
+  return [str];
 }
 
 /**
