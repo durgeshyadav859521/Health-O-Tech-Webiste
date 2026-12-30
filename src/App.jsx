@@ -10,6 +10,7 @@ import InteractiveDotGrid from './components/ui/InteractiveDotGrid';
 const TeamPage = lazy(() => import('./pages/Team'));
 const FacultyPage = lazy(() => import('./pages/Faculty'));
 const ProjectPage = lazy(() => import('./pages/Project'));
+const MilestonesPage = lazy(() => import('./pages/Milestones'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
 // Automatic reset to top on SPA route changes (or smooth scroll to hash target after route animation)
@@ -129,6 +130,27 @@ function AnimatedRoutes() {
         <Route
           path="/project"
           element={<Navigate to="/projects" replace />}
+        />
+        <Route
+          path="/milestones"
+          element={
+            <motion.div
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.28, ease: 'easeOut' }}
+            >
+              <Suspense
+                fallback={
+                  <div className="min-h-screen flex items-center justify-center font-display font-bold text-xs tracking-wider text-[#141414] animate-pulse">
+                    LOADING CLUB MILESTONES...
+                  </div>
+                }
+              >
+                <MilestonesPage />
+              </Suspense>
+            </motion.div>
+          }
         />
         <Route
           path="*"
