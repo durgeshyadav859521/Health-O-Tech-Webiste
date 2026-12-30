@@ -59,3 +59,10 @@ Events/
 events-organized/
 facultyDetails/
 
+# Saved timeline design variants (kept locally, untracked)
+src/components/home/MilestonesOption1.jsx
+src/components/home/MilestonesOption2.jsx
+src/components/home/MilestonesOption3.jsx
+src/components/home/MilestonesOption5.jsx
+src/components/home/MilestonesOption6.jsx
+

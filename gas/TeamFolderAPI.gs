@@ -241,18 +241,38 @@ function mapHeaders(headers) {
 }
 
 /**
- * Converts a Google Drive sharing link into a high-speed direct web image URL.
+ * Converts a Google Drive sharing link (file OR folder) into a resized direct web image URL.
+ * If a member pasted a Drive folder link, resolves the first image file inside that folder.
  */
 function convertDriveUrl(url) {
   if (!url) return "";
   const str = String(url).trim();
 
+  // Handle Google Drive folder links (e.g. /drive/folders/<ID>)
+  const folderMatch = str.match(/\/drive\/folders\/([a-zA-Z0-9_-]{20,})/i);
+  if (folderMatch && folderMatch[1]) {
+    try {
+      const folder = DriveApp.getFolderById(folderMatch[1]);
+      const files = folder.getFiles();
+      while (files.hasNext()) {
+        const file = files.next();
+        const mime = (file.getMimeType() || "").toLowerCase();
+        if (mime.indexOf("image/") === 0) {
+          return "https://lh3.googleusercontent.com/d/" + file.getId() + "=w600";
+        }
+      }
+    } catch (err) {
+      // Folder inaccessible or restricted — fall back to original string
+    }
+    return str;
+  }
+
   // Match Google Drive file ID
   const match = str.match(/(?:id=|\/d\/|file\/d\/)([a-zA-Z0-9_-]{20,})/i);
   if (match && match[1]) {
     const fileId = match[1];
-    // High-performance Google User Content CDN endpoint
-    return "https://lh3.googleusercontent.com/d/" + fileId;
+    // High-performance resized Google User Content CDN endpoint
+    return "https://lh3.googleusercontent.com/d/" + fileId + "=w600";
   }
   return str;
 }

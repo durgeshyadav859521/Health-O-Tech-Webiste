@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { GraduationCap, Users, ArrowRight } from 'lucide-react';
+import { Users, ArrowRight } from 'lucide-react';
 import FacultyProfile from '../components/faculty/FacultyProfile';
 import { FACULTY_COORDINATORS } from '../lib/facultyData';
 
@@ -10,16 +10,6 @@ export default function FacultyPage() {
       <div className="max-w-5xl mx-auto">
         {/* Page Header */}
         <div className="text-center max-w-3xl mx-auto mb-12">
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45 }}
-            className="inline-flex items-center gap-2 px-4 py-1.5 mb-5 bg-[var(--accent-sky)] nb-badge font-sans-body text-xs font-extrabold uppercase tracking-wider text-[#141414]"
-          >
-            <GraduationCap className="w-4 h-4" />
-            <span>Club Mentorship & Governance</span>
-          </motion.div>
-
           <motion.h1
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}

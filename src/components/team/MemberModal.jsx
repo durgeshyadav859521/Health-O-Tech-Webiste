@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { X, Mail, ExternalLink, Quote, Calendar, Cpu, Hash } from 'lucide-react';
-import { LEVEL_CONFIG } from '../../lib/teamData';
+import { LEVEL_CONFIG, getMemberPhotoCandidates } from '../../lib/teamData';
 import { GitHubIcon, LinkedInIcon } from '../ui/Icons';
+import DefaultAvatar from './DefaultAvatar';
 
 export default function MemberModal({ member, onClose }) {
-  const [imageError, setImageError] = useState(false);
+  const [fallbackState, setFallbackState] = useState({ url: member?.photo_url || '', idx: 0 });
 
   useEffect(() => {
     const handleKeyDown = (e) => {
@@ -14,7 +15,15 @@ export default function MemberModal({ member, onClose }) {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [onClose]);
 
+  const photoCandidates = useMemo(
+    () => getMemberPhotoCandidates(member?.photo_url, 600),
+    [member?.photo_url]
+  );
+
   if (!member) return null;
+
+  const attemptIdx = fallbackState.url === member.photo_url ? fallbackState.idx : 0;
+  const activePhotoUrl = photoCandidates[attemptIdx] || '';
 
   const config = LEVEL_CONFIG[member.level] || LEVEL_CONFIG[5];
   const IconComponent = config.icon;
@@ -69,22 +78,18 @@ export default function MemberModal({ member, onClose }) {
             {/* Circular Profile Photo overlapping the two-tone seam */}
             <div className="relative shrink-0 self-end mr-1 sm:mr-2 -mb-12 sm:-mb-16">
               <div className="relative w-24 h-24 sm:w-32 sm:h-32 rounded-full overflow-hidden border-[3px] border-white ring-2 ring-[#141414] bg-[var(--bg)] shadow-[4px_4px_0px_#141414] flex items-center justify-center">
-                {member.photo_url && !imageError ? (
+                {activePhotoUrl ? (
                   <img
-                    src={member.photo_url}
+                    src={activePhotoUrl}
                     alt={member.name}
-                    onError={() => setImageError(true)}
+                    referrerPolicy="no-referrer"
+                    onError={() =>
+                      setFallbackState({ url: member.photo_url, idx: attemptIdx + 1 })
+                    }
                     className="w-full h-full object-cover"
                   />
                 ) : (
-                  <div className="w-full h-full flex items-center justify-center bg-[var(--accent-mint)] text-[#141414] font-extrabold text-2xl sm:text-3xl">
-                    {member.name
-                      ?.split(' ')
-                      .map((n) => n[0])
-                      .join('')
-                      .slice(0, 2)
-                      .toUpperCase() || 'U'}
-                  </div>
+                  <DefaultAvatar ariaLabel={`${member.name || 'Member'} default avatar`} />
                 )}
               </div>
             </div>
@@ -103,7 +108,7 @@ export default function MemberModal({ member, onClose }) {
           )}
 
           {(member.registration_number || member.batch || member.branch) && (
-            <div className="flex flex-wrap items-center gap-2 mb-2">
+            <div className="flex flex-wrap items-center justify-center gap-2 mb-2 w-full">
               {member.branch && (
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--accent-sky)]/35 border-2 border-[#141414] text-[11px] font-sans-body font-bold text-[#141414]">
                   <Cpu className="w-3 h-3" />

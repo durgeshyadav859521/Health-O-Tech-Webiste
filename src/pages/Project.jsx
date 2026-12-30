@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Cpu, Search, Layers, FlaskConical, Code2, Sparkles, ArrowRight } from 'lucide-react';
+import { Cpu, Search, Layers, FlaskConical, Code2, ArrowRight, Info } from 'lucide-react';
 import { PROJECT_CATEGORIES, TECHNICAL_PROJECTS } from '../lib/projectsData';
 import ProjectCard from '../components/projects/ProjectCard';
 import ProjectModal from '../components/projects/ProjectModal';
@@ -61,16 +61,6 @@ export default function ProjectPage() {
       <div className="max-w-7xl mx-auto">
         {/* Page Header */}
         <div className="text-center max-w-3xl mx-auto mb-10">
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45 }}
-            className="inline-flex items-center gap-2 px-4 py-1.5 mb-5 bg-[var(--accent-lavender)] nb-badge font-sans-body text-xs font-extrabold uppercase tracking-wider text-[#141414]"
-          >
-            <Sparkles className="w-4 h-4" />
-            <span>HOT Technical Team Showcase</span>
-          </motion.div>
-
           <motion.h1
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
@@ -91,6 +81,16 @@ export default function ProjectPage() {
           >
             Explore biomedical hardware prototypes, clinical AI diagnostic pipelines, and health informatics platforms engineered by the Health-O-Tech technical team.
           </motion.p>
+        </div>
+
+        {/* Demo Projects Notice Banner */}
+        <div className="mb-8 p-4 rounded-2xl bg-[var(--accent-amber)]/65 border-2 border-[#141414] shadow-[4px_4px_0px_#141414] flex items-start sm:items-center gap-3">
+          <div className="w-8 h-8 nb-icon-circle bg-white text-[#141414] flex items-center justify-center shrink-0">
+            <Info className="w-4 h-4" />
+          </div>
+          <p className="font-sans-body text-xs sm:text-sm font-bold text-[#141414] leading-snug">
+            Demo Showcase: The projects displayed below are sample/demo placeholders. Actual Health-O-Tech club projects will be uploaded here soon.
+          </p>
         </div>
 
         {/* High-Contrast Metric Cards */}
