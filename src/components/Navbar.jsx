@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Menu, X, Sparkles } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { InstagramIcon, LinkedInIcon } from "./ui/Icons";
+import { InstagramIcon, LinkedInIcon, StravaIcon } from "./ui/Icons";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -43,7 +43,7 @@ export default function Navbar() {
   useEffect(() => {
     if (location.pathname !== "/") return;
 
-    const sectionIds = ["home", "about", "domains", "events", "milestones", "faq"];
+    const sectionIds = ["home", "about", "domains", "events", "faq"];
     const handleScrollSpy = () => {
       const scrollPosition = window.scrollY + 200;
       for (let i = sectionIds.length - 1; i >= 0; i--) {
@@ -87,7 +87,7 @@ export default function Navbar() {
     { name: "Domains", href: "#domains" },
     { name: "Projects", href: "/projects", isRoute: true },
     { name: "Events", href: "#events" },
-    { name: "Milestones", href: "#milestones" },
+    { name: "Milestones", href: "/milestones", isRoute: true },
     { name: "Faculty", href: "/faculty", isRoute: true },
     { name: "Team", href: "/team", isRoute: true },
     { name: "FAQ", href: "#faq" },
@@ -180,6 +180,18 @@ export default function Navbar() {
             title="Follow us on LinkedIn"
           >
             <LinkedInIcon className="w-4 h-4" />
+          </a>
+
+          {/* Strava Link */}
+          <a
+            href="https://www.strava.com/clubs/healthotech"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Health-O-Tech Strava"
+            className="flex items-center justify-center w-9 h-9 rounded-full bg-[var(--accent-amber)] border-2 border-[#141414] text-[#141414] shadow-[2px_2px_0px_#141414] nb-interactive-sm cursor-pointer"
+            title="Join our Strava club"
+          >
+            <StravaIcon className="w-4 h-4" />
           </a>
 
           {/* Mobile Menu Hamburger */}
