@@ -29,6 +29,16 @@ export default function EventsSection() {
     return () => clearInterval(timer);
   }, [activeEventIdx, previewPhoto, paginate]);
 
+  // Close fullscreen lightbox on Escape key
+  useEffect(() => {
+    if (!previewPhoto) return undefined;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setPreviewPhoto(null);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [previewPhoto]);
+
   // Touch & Mouse Drag / Swipe Handler
   const handleDragEnd = (e, { offset, velocity }) => {
     if (offset.x < -60 || velocity.x < -400) {

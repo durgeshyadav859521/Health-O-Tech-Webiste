@@ -16,61 +16,61 @@ export default function EventCard({
 
   return (
     <div className="relative nb-card bg-white p-6 sm:p-8 lg:p-10 overflow-hidden">
+      {/* Top Bar across Card: Badges Left, Page & Arrow Navigation Top-Right */}
+      <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 mb-5">
+        {/* Event Type & Meta Badges */}
+        <div className="flex flex-wrap items-center gap-2">
+          <span
+            className={`font-sans-body text-[10px] tracking-wider px-3 py-1 nb-badge font-extrabold uppercase ${event.badgeClass}`}
+          >
+            {event.type}
+          </span>
+          <span className="font-sans-body text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[var(--bg)] text-[#141414] flex items-center gap-1.5 border-2 border-[#141414]">
+            <Calendar className="w-3 h-3 text-[#141414]" />
+            {event.date}
+          </span>
+          <span className="font-sans-body text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[var(--bg)] text-[#141414] flex items-center gap-1.5 border-2 border-[#141414]">
+            <MapPin className="w-3 h-3 text-[#141414]" />
+            {event.location}
+          </span>
+        </div>
+
+        {/* Page and Arrow Count (Top-Right of Event Card) */}
+        <div className="flex items-center gap-1 bg-[var(--bg)] border-2 border-[#141414] rounded-full p-1 shadow-[2px_2px_0px_#141414] ml-auto shrink-0">
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              if (onPrev) onPrev();
+            }}
+            aria-label="Previous Event"
+            className="w-7 h-7 rounded-full hover:bg-[var(--accent-mint)] text-[#141414] flex items-center justify-center transition-colors cursor-pointer active:scale-90"
+          >
+            <ChevronLeft className="w-4 h-4" />
+          </button>
+          <span className="font-sans-body tabular-nums text-xs px-2 font-extrabold tracking-wider text-[#141414] select-none">
+            <span>{String(activeEventIdx + 1).padStart(2, '0')}</span>
+            <span className="text-[var(--text-muted)] mx-1">/</span>
+            <span>{String(totalEvents).padStart(2, '0')}</span>
+          </span>
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              if (onNext) onNext();
+            }}
+            aria-label="Next Event"
+            className="w-7 h-7 rounded-full hover:bg-[var(--accent-mint)] text-[#141414] flex items-center justify-center transition-colors cursor-pointer active:scale-90"
+          >
+            <ChevronRight className="w-4 h-4" />
+          </button>
+        </div>
+      </div>
+
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
         {/* Left Column: Event Details & Metrics */}
         <div className="lg:col-span-6 flex flex-col justify-between h-full">
           <div>
-            {/* Top Bar inside Card: Left side has Page & Arrow Navigation, Right side has Badges */}
-            <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-              {/* Page and Arrow Count (Top-Left of Event Card) */}
-              <div className="flex items-center gap-1 bg-[var(--bg)] border-2 border-[#141414] rounded-full p-1 shadow-[2px_2px_0px_#141414]">
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    if (onPrev) onPrev();
-                  }}
-                  aria-label="Previous Event"
-                  className="w-7 h-7 rounded-full hover:bg-[var(--accent-mint)] text-[#141414] flex items-center justify-center transition-colors cursor-pointer active:scale-90"
-                >
-                  <ChevronLeft className="w-4 h-4" />
-                </button>
-                <span className="font-sans-body tabular-nums text-xs px-2 font-extrabold tracking-wider text-[#141414] select-none">
-                  <span>{String(activeEventIdx + 1).padStart(2, '0')}</span>
-                  <span className="text-[var(--text-muted)] mx-1">/</span>
-                  <span>{String(totalEvents).padStart(2, '0')}</span>
-                </span>
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    if (onNext) onNext();
-                  }}
-                  aria-label="Next Event"
-                  className="w-7 h-7 rounded-full hover:bg-[var(--accent-mint)] text-[#141414] flex items-center justify-center transition-colors cursor-pointer active:scale-90"
-                >
-                  <ChevronRight className="w-4 h-4" />
-                </button>
-              </div>
-
-              {/* Event Type & Meta Badges */}
-              <div className="flex flex-wrap items-center gap-2">
-                <span
-                  className={`font-sans-body text-[10px] tracking-wider px-3 py-1 nb-badge font-extrabold uppercase ${event.badgeClass}`}
-                >
-                  {event.type}
-                </span>
-                <span className="font-sans-body text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[var(--bg)] text-[#141414] flex items-center gap-1.5 border-2 border-[#141414]">
-                  <Calendar className="w-3 h-3 text-[#141414]" />
-                  {event.date}
-                </span>
-                <span className="font-sans-body text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[var(--bg)] text-[#141414] flex items-center gap-1.5 border-2 border-[#141414]">
-                  <MapPin className="w-3 h-3 text-[#141414]" />
-                  {event.location}
-                </span>
-              </div>
-            </div>
-
             {/* Title & Edition */}
             <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-[#141414] mb-2 leading-tight">
               {event.title}{' '}
@@ -133,16 +133,30 @@ export default function EventCard({
           </div>
 
           {/* Bottom Footnote Hint */}
-          <div className="pt-3 border-t-2 border-[#141414]/15 flex items-center justify-between gap-2 text-xs text-[var(--text-muted)] font-sans-body">
+          <div className="pt-3 border-t-2 border-[#141414]/15 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-muted)] font-sans-body">
             <span className="font-medium">Click image to open full-resolution view</span>
-            <span
-              className={`flex items-center gap-1 font-bold text-[10px] text-[#141414] uppercase px-2.5 py-0.5 rounded-full border border-[#141414] shrink-0 ${
-                event.status === 'Media Pending' ? 'bg-[var(--accent-amber)]' : 'bg-[var(--accent-mint)]'
-              }`}
-            >
-              <Sparkles className="w-3 h-3" />
-              {event.status}
-            </span>
+            <div className="flex items-center gap-2 shrink-0">
+              {event.website && (
+                <a
+                  href={event.website}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(e) => e.stopPropagation()}
+                  className="inline-flex items-center gap-1 font-bold text-[10px] text-[#141414] uppercase px-2.5 py-0.5 rounded-full bg-white border border-[#141414] hover:bg-[var(--accent-sky)] transition-colors"
+                >
+                  <ExternalLink className="w-3 h-3" />
+                  <span>Event Site</span>
+                </a>
+              )}
+              <span
+                className={`flex items-center gap-1 font-bold text-[10px] text-[#141414] uppercase px-2.5 py-0.5 rounded-full border border-[#141414] shrink-0 ${
+                  event.status === 'Media Pending' ? 'bg-[var(--accent-amber)]' : 'bg-[var(--accent-mint)]'
+                }`}
+              >
+                <Sparkles className="w-3 h-3" />
+                {event.status}
+              </span>
+            </div>
           </div>
         </div>
 
@@ -160,16 +174,10 @@ export default function EventCard({
               decoding="async"
               className={`w-full h-full transition-transform duration-500 ${
                 currentPhoto.isPoster
-                  ? 'object-contain pt-2 pb-12 px-2 group-hover:scale-[1.03]'
+                  ? 'object-contain p-2 group-hover:scale-[1.03]'
                   : 'object-cover group-hover:scale-105'
               }`}
             />
-            {/* Caption Bar */}
-            <div className="absolute bottom-0 inset-x-0 bg-white/95 border-t-2 border-[#141414] px-4 py-2.5">
-              <span className="font-sans-body text-xs sm:text-sm text-[#141414] font-bold leading-snug block">
-                {currentPhoto.caption}
-              </span>
-            </div>
 
             {/* Expand Hover Badge */}
             <div className="absolute top-3 right-3 p-2 rounded-full bg-white text-[#141414] opacity-0 group-hover:opacity-100 transition-opacity border-2 border-[#141414] shadow-[2px_2px_0px_#141414]">
