@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { X, ExternalLink, Calendar, Users, CheckCircle2, Wrench } from 'lucide-react';
 import { CATEGORY_META } from '../../lib/projectsData';
 import { GitHubIcon } from '../ui/Icons';
@@ -17,7 +18,7 @@ export default function ProjectModal({ project, onClose }) {
   const catMeta = CATEGORY_META[project.category] || CATEGORY_META.ai;
   const Icon = catMeta.icon;
 
-  return (
+  return createPortal(
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#141414]/60 backdrop-blur-sm">
       {/* Backdrop */}
       <div className="absolute inset-0" onClick={onClose} />
@@ -176,6 +177,7 @@ export default function ProjectModal({ project, onClose }) {
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

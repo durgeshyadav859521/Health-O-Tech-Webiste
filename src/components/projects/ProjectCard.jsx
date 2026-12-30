@@ -94,19 +94,19 @@ export default function ProjectCard({ project, onSelect }) {
         </div>
 
         <div className="pt-4 border-t-2 border-[#141414]/15 flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2 text-[11px] font-bold text-[#141414] font-sans-body">
-            <span className="inline-flex items-center gap-1 tabular-nums">
+          <div className="flex items-center gap-2 min-w-0 flex-1 text-[11px] font-bold text-[#141414] font-sans-body">
+            <span className="inline-flex items-center gap-1 tabular-nums shrink-0">
               <Calendar className="w-3.5 h-3.5" />
               {project.year}
             </span>
-            <span className="text-[var(--text-muted)]">•</span>
-            <span className="inline-flex items-center gap-1 truncate max-w-[140px]">
+            <span className="text-[var(--text-muted)] shrink-0">•</span>
+            <span className="flex items-center gap-1 min-w-0" title={project.lead}>
               <Terminal className="w-3.5 h-3.5 shrink-0" />
-              {project.lead}
+              <span className="truncate">{project.lead}</span>
             </span>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 shrink-0">
             {project.githubUrl && (
               <a
                 href={project.githubUrl}

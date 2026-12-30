@@ -212,10 +212,10 @@ export default function MilestonesOption4() {
         </motion.h2>
 
         <motion.p
-          initial={{ opacity: 0, y: 25 }}
+          initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.6, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          viewport={{ once: true, amount: 0.1 }}
+          transition={{ duration: 0.35, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
           className="font-sans-body text-[var(--text-muted)] font-medium text-sm sm:text-base leading-relaxed"
         >
           Pinned from latest to earliest — hover any note to straighten and bring it forward.

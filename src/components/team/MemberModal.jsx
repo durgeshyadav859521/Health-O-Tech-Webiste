@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { X, Mail, ExternalLink, Quote, Calendar, Cpu, Hash } from 'lucide-react';
 import { LEVEL_CONFIG, getMemberPhotoCandidates } from '../../lib/teamData';
 import { GitHubIcon, LinkedInIcon } from '../ui/Icons';
@@ -28,7 +29,7 @@ export default function MemberModal({ member, onClose }) {
   const config = LEVEL_CONFIG[member.level] || LEVEL_CONFIG[5];
   const IconComponent = config.icon;
 
-  return (
+  return createPortal(
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#141414]/60 backdrop-blur-sm">
       {/* Backdrop click dismiss */}
       <div className="absolute inset-0" onClick={onClose} />
@@ -168,6 +169,7 @@ export default function MemberModal({ member, onClose }) {
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

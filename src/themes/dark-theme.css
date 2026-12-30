@@ -254,6 +254,10 @@ html[data-theme="dark"] :is(
   .bg-\[var\(--accent-sky\)\],
   .bg-\[var\(--accent-amber\)\],
   .bg-\[var\(--accent-rose\)\],
+  .bg-\[\#E9FDF4\],
+  .bg-\[\#F3EEFF\],
+  .bg-\[\#EBF4FF\],
+  .bg-\[\#FFF9E6\],
   [style*="background-color"]
 ),
 html[data-theme="dark"] :is(
@@ -262,18 +266,26 @@ html[data-theme="dark"] :is(
   .bg-\[var\(--accent-sky\)\],
   .bg-\[var\(--accent-amber\)\],
   .bg-\[var\(--accent-rose\)\],
+  .bg-\[\#E9FDF4\],
+  .bg-\[\#F3EEFF\],
+  .bg-\[\#EBF4FF\],
+  .bg-\[\#FFF9E6\],
   [style*="background-color"]
 ) :is(h1, h2, h3, h4, h5, h6, p, span, svg, a, div) {
   color: #141414;
 }
 
-/* Restore light ink on dark-surface pills/buttons nested inside a pastel container (e.g. MemberModal close button & level pill) */
+/* Restore light ink on dark-surface pills/buttons nested inside a pastel container (e.g. MemberModal close button, level pill, sticky-note date pills) */
 html[data-theme="dark"] :is(
   .bg-\[var\(--accent-mint\)\],
   .bg-\[var\(--accent-lavender\)\],
   .bg-\[var\(--accent-sky\)\],
   .bg-\[var\(--accent-amber\)\],
   .bg-\[var\(--accent-rose\)\],
+  .bg-\[\#E9FDF4\],
+  .bg-\[\#F3EEFF\],
+  .bg-\[\#EBF4FF\],
+  .bg-\[\#FFF9E6\],
   [style*="background-color"]
 ) :is(.bg-white, .bg-\[var\(--bg\)\]),
 html[data-theme="dark"] :is(
@@ -282,8 +294,27 @@ html[data-theme="dark"] :is(
   .bg-\[var\(--accent-sky\)\],
   .bg-\[var\(--accent-amber\)\],
   .bg-\[var\(--accent-rose\)\],
+  .bg-\[\#E9FDF4\],
+  .bg-\[\#F3EEFF\],
+  .bg-\[\#EBF4FF\],
+  .bg-\[\#FFF9E6\],
   [style*="background-color"]
 ) :is(.bg-white, .bg-\[var\(--bg\)\]) :is(h1, h2, h3, h4, h5, h6, p, span, svg, a, div) {
+  color: var(--ink);
+}
+
+/* Projects Demo Showcase Banner (amber /65): vibrant amber + dark ink for high contrast */
+html[data-theme="dark"] .bg-\[var\(--accent-amber\)\]\/65 {
+  background-color: rgba(253, 224, 71, 0.9);
+  color: #141414;
+}
+
+html[data-theme="dark"] .bg-\[var\(--accent-amber\)\]\/65 :is(p, span, svg) {
+  color: #141414;
+}
+
+html[data-theme="dark"] .bg-\[var\(--accent-amber\)\]\/65 .bg-white,
+html[data-theme="dark"] .bg-\[var\(--accent-amber\)\]\/65 .bg-white :is(p, span, svg) {
   color: var(--ink);
 }
 

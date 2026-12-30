@@ -172,6 +172,22 @@
   box-shadow: 2px 2px 0px #141414;
 }
 
+/* Suppress native dropdown arrows when rendering a custom chevron icon */
+select.appearance-none {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-image: none;
+}
+
+select.appearance-none::-ms-expand {
+  display: none;
+}
+
+select.appearance-none::picker-icon {
+  display: none;
+}
+
 /* Custom Neo-Brutalist Scrollbar */
 ::-webkit-scrollbar {
   width: 10px;

@@ -199,37 +199,37 @@ export default function Navbar() {
             {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
           </button>
 
-          {/* Instagram Link */}
+          {/* Instagram Link (desktop / tablet) */}
           <a
             href="https://www.instagram.com/healthtech_vitb/"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Health-O-Tech Instagram"
-            className="flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[var(--accent-lavender)] border-2 border-[#141414] text-[#141414] shadow-[2px_2px_0px_#141414] nb-interactive-sm cursor-pointer"
+            className="hidden sm:flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[var(--accent-lavender)] border-2 border-[#141414] text-[#141414] shadow-[2px_2px_0px_#141414] nb-interactive-sm cursor-pointer"
             title="Follow us on Instagram"
           >
             <InstagramIcon className="w-4 h-4" />
           </a>
 
-          {/* LinkedIn Link */}
+          {/* LinkedIn Link (desktop / tablet) */}
           <a
             href="https://www.linkedin.com/company/healthotech/"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Health-O-Tech LinkedIn"
-            className="flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[var(--accent-sky)] border-2 border-[#141414] text-[#141414] shadow-[2px_2px_0px_#141414] nb-interactive-sm cursor-pointer"
+            className="hidden sm:flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[var(--accent-sky)] border-2 border-[#141414] text-[#141414] shadow-[2px_2px_0px_#141414] nb-interactive-sm cursor-pointer"
             title="Follow us on LinkedIn"
           >
             <LinkedInIcon className="w-4 h-4" />
           </a>
 
-          {/* Strava Link */}
+          {/* Strava Link (desktop / tablet) */}
           <a
             href="https://www.strava.com/clubs/healthotech"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Health-O-Tech Strava"
-            className="flex items-center justify-center w-9 h-9 rounded-full bg-[var(--accent-amber)] border-2 border-[#141414] text-[#141414] shadow-[2px_2px_0px_#141414] nb-interactive-sm cursor-pointer"
+            className="hidden sm:flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[var(--accent-amber)] border-2 border-[#141414] text-[#141414] shadow-[2px_2px_0px_#141414] nb-interactive-sm cursor-pointer"
             title="Join our Strava club"
           >
             <StravaIcon className="w-4 h-4" />
@@ -277,6 +277,43 @@ export default function Navbar() {
                   </a>
                 );
               })}
+
+              {/* Social Links Row (shown in mobile drawer below sm:) */}
+              <div className="sm:hidden flex items-center justify-center gap-3 pt-3 mt-1 border-t-2 border-[#141414]/15">
+                <a
+                  href="https://www.instagram.com/healthtech_vitb/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Health-O-Tech Instagram"
+                  onClick={() => setIsOpen(false)}
+                  className="flex items-center justify-center w-9 h-9 rounded-full bg-[var(--accent-lavender)] border-2 border-[#141414] text-[#141414] shadow-[2px_2px_0px_#141414] nb-interactive-sm cursor-pointer"
+                  title="Follow us on Instagram"
+                >
+                  <InstagramIcon className="w-4 h-4" />
+                </a>
+                <a
+                  href="https://www.linkedin.com/company/healthotech/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Health-O-Tech LinkedIn"
+                  onClick={() => setIsOpen(false)}
+                  className="flex items-center justify-center w-9 h-9 rounded-full bg-[var(--accent-sky)] border-2 border-[#141414] text-[#141414] shadow-[2px_2px_0px_#141414] nb-interactive-sm cursor-pointer"
+                  title="Follow us on LinkedIn"
+                >
+                  <LinkedInIcon className="w-4 h-4" />
+                </a>
+                <a
+                  href="https://www.strava.com/clubs/healthotech"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Health-O-Tech Strava"
+                  onClick={() => setIsOpen(false)}
+                  className="flex items-center justify-center w-9 h-9 rounded-full bg-[var(--accent-amber)] border-2 border-[#141414] text-[#141414] shadow-[2px_2px_0px_#141414] nb-interactive-sm cursor-pointer"
+                  title="Join our Strava club"
+                >
+                  <StravaIcon className="w-4 h-4" />
+                </a>
+              </div>
             </div>
           </motion.div>
         )}
