@@ -1,0 +1,325 @@
+/* ========================================================================= */
+/* DARK THEME STYLESHEET — Health-O-Tech (Soft Neo-Brutalist Dark Mode)      */
+/* Standalone stylesheet intended to be loaded alongside src/neobrutalism.css */
+/* ========================================================================= */
+
+/* Target both html and body so dark tokens override @layer base :root, html, body */
+html[data-theme="dark"],
+html[data-theme="dark"] body {
+  color-scheme: dark;
+
+  /* Core Dark Palette */
+  --bg: #0A0A0A;
+  --surface: #141414;
+  --surface-alt: #1E1E24;
+  --surface-card: #141414;
+  --ink: #FAFAFA;
+  --text: #FAFAFA;
+  --text-muted: #A1A1AA;
+
+  /* Borders & Hard Offset Drop Shadows */
+  --border: #F4F4F5;
+  --border-accent: #F4F4F5;
+  --shadow-color: #D4D4D8;
+  --shadow-hard: 4px 4px 0px #D4D4D8;
+  --shadow-hard-sm: 2px 2px 0px #D4D4D8;
+  --shadow-hard-lg: 6px 6px 0px #D4D4D8;
+
+  /* Interactive Polka-Dot Canvas Tokens */
+  --dot-idle: rgba(250, 250, 250, 0.16);
+  --dot-stroke: #F4F4F5;
+}
+
+/* Base Canvas & Headings */
+html[data-theme="dark"] body,
+html[data-theme="dark"] .polka-bg,
+html[data-theme="dark"] .circuit-bg {
+  background-color: var(--bg);
+  color: var(--ink);
+}
+
+html[data-theme="dark"] h1,
+html[data-theme="dark"] h2,
+html[data-theme="dark"] h3,
+html[data-theme="dark"] h4,
+html[data-theme="dark"] h5,
+html[data-theme="dark"] h6 {
+  color: var(--ink);
+}
+
+/* Native Form Controls & Scrollbar */
+html[data-theme="dark"] select,
+html[data-theme="dark"] select option {
+  background-color: var(--surface);
+  color: var(--ink);
+}
+
+html[data-theme="dark"] ::-webkit-scrollbar-track {
+  background: var(--bg);
+  border-left-color: var(--border);
+}
+
+html[data-theme="dark"] ::-webkit-scrollbar-thumb {
+  background: var(--accent-mint);
+  border-color: var(--border);
+}
+
+/* Soft Neo-Brutalist Primitives */
+html[data-theme="dark"] .nb-card,
+html[data-theme="dark"] .nb-card-sm {
+  background-color: var(--surface-card);
+  border-color: var(--border);
+  box-shadow: var(--shadow-hard);
+}
+
+html[data-theme="dark"] .nb-pill {
+  border-color: var(--border);
+  box-shadow: var(--shadow-hard);
+}
+
+html[data-theme="dark"] .nb-badge,
+html[data-theme="dark"] .nb-icon-circle {
+  border-color: var(--border);
+  box-shadow: var(--shadow-hard-sm);
+}
+
+html[data-theme="dark"] .nb-interactive:hover {
+  box-shadow: 2px 2px 0px var(--shadow-color);
+}
+
+html[data-theme="dark"] .nb-interactive:active {
+  box-shadow: 0px 0px 0px var(--shadow-color);
+}
+
+html[data-theme="dark"] .nb-interactive-sm:hover {
+  box-shadow: 1px 1px 0px var(--shadow-color);
+}
+
+html[data-theme="dark"] .nb-interactive-sm:active {
+  box-shadow: 0px 0px 0px var(--shadow-color);
+}
+
+html[data-theme="dark"] .nb-input {
+  background-color: #18181C;
+  color: var(--ink);
+  border-color: var(--border);
+  box-shadow: 3px 3px 0px var(--shadow-color);
+}
+
+html[data-theme="dark"] .nb-input::placeholder {
+  color: #71717A;
+}
+
+html[data-theme="dark"] .nb-input:focus {
+  background-color: #1E1E24;
+  box-shadow: 2px 2px 0px var(--shadow-color);
+}
+
+/* Surface Overrides for Hardcoded White & Light Containers */
+html[data-theme="dark"] .bg-white {
+  background-color: var(--surface);
+}
+
+html[data-theme="dark"] .bg-white\/95 {
+  background-color: rgba(20, 20, 20, 0.95);
+}
+
+html[data-theme="dark"] .bg-white\/80 {
+  background-color: rgba(20, 20, 20, 0.85);
+}
+
+html[data-theme="dark"] .hover\:bg-white:hover {
+  background-color: var(--surface);
+}
+
+html[data-theme="dark"] .bg-\[\#141414\] {
+  background-color: var(--ink);
+}
+
+html[data-theme="dark"] .bg-\[\#141414\]\/15 {
+  background-color: rgba(244, 244, 245, 0.18);
+}
+
+html[data-theme="dark"] .bg-\[\#141414\]\/60 {
+  background-color: rgba(0, 0, 0, 0.78);
+}
+
+/* Preserve var(--bg) surfaces inside cards & inquiry desk */
+html[data-theme="dark"] .nb-card.bg-\[var\(--bg\)\],
+html[data-theme="dark"] .nb-card-sm.bg-\[var\(--bg\)\] {
+  background-color: var(--surface);
+}
+
+/* General Text Overrides */
+html[data-theme="dark"] .text-\[\#141414\],
+html[data-theme="dark"] .hover\:text-\[\#141414\]:hover {
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .text-\[\#141414\]\/75 {
+  color: rgba(250, 250, 250, 0.82);
+}
+
+html[data-theme="dark"] .text-\[\#141414\]\/40 {
+  color: rgba(250, 250, 250, 0.45);
+}
+
+html[data-theme="dark"] .text-neutral-500 {
+  color: var(--text-muted);
+}
+
+/* Inverted High-Contrast Pill ("Details" badge on ProjectCard) */
+html[data-theme="dark"] .text-white {
+  color: #141414;
+}
+
+/* Border, Divider & Ring Overrides */
+html[data-theme="dark"] .border-\[\#141414\] {
+  border-color: var(--border);
+}
+
+html[data-theme="dark"] .border-t-\[\#141414\] {
+  border-top-color: var(--border);
+}
+
+html[data-theme="dark"] .border-b-\[\#141414\] {
+  border-bottom-color: var(--border);
+}
+
+html[data-theme="dark"] .border-t-\[var\(--accent-mint\)\] {
+  border-top-color: var(--accent-mint);
+}
+
+html[data-theme="dark"] .border-\[\#141414\]\/15 {
+  border-color: rgba(244, 244, 245, 0.16);
+}
+
+html[data-theme="dark"] .hover\:border-\[\#141414\]:hover {
+  border-color: var(--border);
+}
+
+html[data-theme="dark"] .border-white {
+  border-color: var(--surface);
+}
+
+html[data-theme="dark"] .ring-\[\#141414\],
+html[data-theme="dark"] .focus\:ring-\[\#141414\]:focus {
+  --tw-ring-color: var(--border);
+}
+
+/* Arbitrary Offset Drop Shadows */
+html[data-theme="dark"] .shadow-\[2px_2px_0px_\#141414\],
+html[data-theme="dark"] .hover\:shadow-\[2px_2px_0px_\#141414\]:hover {
+  box-shadow: 2px 2px 0px var(--shadow-color);
+}
+
+html[data-theme="dark"] .shadow-\[3px_3px_0px_\#141414\] {
+  box-shadow: 3px 3px 0px var(--shadow-color);
+}
+
+html[data-theme="dark"] .shadow-\[4px_4px_0px_\#141414\] {
+  box-shadow: 4px 4px 0px var(--shadow-color);
+}
+
+html[data-theme="dark"] .shadow-\[6px_6px_0px_\#141414\] {
+  box-shadow: 6px 6px 0px var(--shadow-color);
+}
+
+html[data-theme="dark"] .group:hover .group-hover\:shadow-\[1px_1px_0px_\#141414\] {
+  box-shadow: 1px 1px 0px var(--shadow-color);
+}
+
+/* Flowchart SVG Lines & Arrows (EraserHierarchyChart) */
+html[data-theme="dark"] svg [stroke="#141414"] {
+  stroke: var(--border);
+}
+
+html[data-theme="dark"] svg [fill="#141414"] {
+  fill: var(--border);
+}
+
+/* Subtle Hero Video Visibility on Dark Canvas */
+html[data-theme="dark"] #home video {
+  opacity: 0.25;
+}
+
+/* ========================================================================= */
+/* CONTRAST PROTECTION FOR PASTEL ACCENTS & TRANSLUCENT TAGS                 */
+/* ========================================================================= */
+
+/* Solid pastel accents remain bright; keep their text & icons dark (#141414) */
+html[data-theme="dark"] :is(
+  .bg-\[var\(--accent-mint\)\],
+  .bg-\[var\(--accent-lavender\)\],
+  .bg-\[var\(--accent-sky\)\],
+  .bg-\[var\(--accent-amber\)\],
+  .bg-\[var\(--accent-rose\)\],
+  [style*="background-color"]
+),
+html[data-theme="dark"] :is(
+  .bg-\[var\(--accent-mint\)\],
+  .bg-\[var\(--accent-lavender\)\],
+  .bg-\[var\(--accent-sky\)\],
+  .bg-\[var\(--accent-amber\)\],
+  .bg-\[var\(--accent-rose\)\],
+  [style*="background-color"]
+) :is(h1, h2, h3, h4, h5, h6, p, span, svg, a, div) {
+  color: #141414;
+}
+
+/* Restore light ink on dark-surface pills/buttons nested inside a pastel container (e.g. MemberModal close button & level pill) */
+html[data-theme="dark"] :is(
+  .bg-\[var\(--accent-mint\)\],
+  .bg-\[var\(--accent-lavender\)\],
+  .bg-\[var\(--accent-sky\)\],
+  .bg-\[var\(--accent-amber\)\],
+  .bg-\[var\(--accent-rose\)\],
+  [style*="background-color"]
+) :is(.bg-white, .bg-\[var\(--bg\)\]),
+html[data-theme="dark"] :is(
+  .bg-\[var\(--accent-mint\)\],
+  .bg-\[var\(--accent-lavender\)\],
+  .bg-\[var\(--accent-sky\)\],
+  .bg-\[var\(--accent-amber\)\],
+  .bg-\[var\(--accent-rose\)\],
+  [style*="background-color"]
+) :is(.bg-white, .bg-\[var\(--bg\)\]) :is(h1, h2, h3, h4, h5, h6, p, span, svg, a, div) {
+  color: var(--ink);
+}
+
+/* Keep avatar initials fallback dark inside MemberModal's circular frame */
+html[data-theme="dark"] div.bg-\[var\(--bg\)\] > div.bg-\[var\(--accent-mint\)\] {
+  color: #141414;
+}
+
+/* Interactive mint hover states keep dark ink */
+html[data-theme="dark"] .hover\:bg-\[var\(--accent-mint\)\]:hover,
+html[data-theme="dark"] .hover\:bg-\[var\(--accent-mint\)\]:hover *,
+html[data-theme="dark"] .group:hover .group-hover\:bg-\[var\(--accent-mint\)\],
+html[data-theme="dark"] .group:hover .group-hover\:bg-\[var\(--accent-mint\)\] * {
+  color: #141414;
+}
+
+/* Translucent accent pills over dark cards keep light ink and crisp borders */
+html[data-theme="dark"] :is(
+  .bg-\[var\(--accent-sky\)\]\/25,
+  .bg-\[var\(--accent-sky\)\]\/30,
+  .bg-\[var\(--accent-sky\)\]\/35,
+  .bg-\[var\(--accent-mint\)\]\/30,
+  .bg-\[var\(--accent-mint\)\]\/45,
+  .bg-\[var\(--accent-lavender\)\]\/35,
+  .bg-\[var\(--accent-lavender\)\]\/45,
+  .bg-\[var\(--accent-amber\)\]\/35,
+  .bg-\[var\(--accent-rose\)\]\/35
+) {
+  color: var(--ink);
+  border-color: rgba(244, 244, 245, 0.55);
+}
+
+/* Navbar Theme Toggle Button in Dark Mode (White Circle + Dark Sun Icon) */
+html[data-theme="dark"] .theme-toggle-btn {
+  background-color: #FAFAFA;
+  color: #141414;
+  border-color: var(--border);
+  box-shadow: 2px 2px 0px var(--shadow-color);
+}

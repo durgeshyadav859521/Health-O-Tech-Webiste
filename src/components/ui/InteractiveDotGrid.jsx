@@ -26,6 +26,14 @@ export default function InteractiveDotGrid() {
     let cols = 0;
     let rows = 0;
     let dots = [];
+    let idleDotColor = 'rgba(20, 20, 20, 0.14)';
+    let activeDotStroke = '#141414';
+
+    const syncThemeColors = () => {
+      const styles = getComputedStyle(document.documentElement);
+      idleDotColor = styles.getPropertyValue('--dot-idle').trim() || 'rgba(20, 20, 20, 0.14)';
+      activeDotStroke = styles.getPropertyValue('--dot-stroke').trim() || '#141414';
+    };
 
     const pointer = {
       x: -9999,
@@ -67,7 +75,7 @@ export default function InteractiveDotGrid() {
 
     const drawStatic = () => {
       ctx.clearRect(0, 0, width, height);
-      ctx.fillStyle = 'rgba(20, 20, 20, 0.14)';
+      ctx.fillStyle = idleDotColor;
       for (let i = 0; i < dots.length; i++) {
         const d = dots[i];
         ctx.beginPath();
@@ -125,12 +133,12 @@ export default function InteractiveDotGrid() {
           ctx.fill();
 
           ctx.globalAlpha = d.energy * 0.85;
-          ctx.strokeStyle = '#141414';
+          ctx.strokeStyle = activeDotStroke;
           ctx.lineWidth = 1;
           ctx.stroke();
           ctx.globalAlpha = 1;
         } else {
-          ctx.fillStyle = 'rgba(20, 20, 20, 0.14)';
+          ctx.fillStyle = idleDotColor;
           ctx.beginPath();
           ctx.arc(d.x, d.y, BASE_RADIUS, 0, Math.PI * 2);
           ctx.fill();
@@ -173,6 +181,7 @@ export default function InteractiveDotGrid() {
     };
 
     buildGrid();
+    syncThemeColors();
     drawStatic();
 
     if (!prefersReducedMotion) {
@@ -181,8 +190,22 @@ export default function InteractiveDotGrid() {
     }
     window.addEventListener('resize', handleResize);
 
+    const themeObserver = new MutationObserver(() => {
+      syncThemeColors();
+      if (prefersReducedMotion) {
+        drawStatic();
+      } else {
+        startLoop();
+      }
+    });
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme'],
+    });
+
     return () => {
       if (animationFrameId) cancelAnimationFrame(animationFrameId);
+      themeObserver.disconnect();
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('mouseleave', handleMouseLeave);
       window.removeEventListener('resize', handleResize);
