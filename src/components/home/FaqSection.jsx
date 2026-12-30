@@ -4,53 +4,53 @@ import { Compass, UserCheck, Cpu, Calendar, Award, Plus, Minus, MessageCircleQue
 import { smoothScrollTo } from '../../lib/utils';
 
 export default function FaqSection() {
-  const [openIndex, setOpenIndex] = useState(0);
+  const [openIndex, setOpenIndex] = useState(-1);
 
   const faqs = [
     {
       idx: '01',
-      category: 'MISSION & IDENTITY',
+      category: 'ABOUT THE CLUB',
       icon: Compass,
       iconBg: 'bg-[var(--accent-sky)]',
-      q: 'What is Health-O-Tech (HOT) and what makes it unique?',
-      a: "Health-O-Tech is VIT Bhopal University's premier student organization established at the convergence of clinical medicine, computer science, and bio-engineering. Unlike traditional software clubs, we focus on real-world medical impact: creating AI models for diagnostics, assembling embedded IoT telemetry devices, and hosting campus-wide fitness marathons like Run Riot.",
-      tag: 'Convergence of Code & Biology',
+      q: 'What does Health-O-Tech actually do during the semester?',
+      a: "We're a student-run club at VIT Bhopal working at the intersection of tech and healthcare. Depending on the team you join, you might help build club web projects, design event posters, manage content and reels, anchor sessions, handle PR/outreach, or organize campus events like Run Riot, awareness seminars, and hackathons.",
+      tag: 'Student-Led Community',
     },
     {
       idx: '02',
-      category: 'ELIGIBILITY & ONBOARDING',
+      category: 'JOINING & ELIGIBILITY',
       icon: UserCheck,
       iconBg: 'bg-[var(--accent-mint)]',
-      q: 'Do I need prior biology or medical experience to join?',
-      a: 'Not at all! Healthcare technology requires computer science engineers, IoT hardware enthusiasts, UI/UX designers, content writers, and event organizers. We provide structured peer mentorship to help members learn biomedical concepts, medical imaging pipelines, and sensor interfacing from the ground up.',
-      tag: 'Zero Prerequisites Required',
+      q: "I'm from a non-CS or non-biology branch — can I still apply?",
+      a: "Yes. Our club has 7 teams — Technical, Design, Content, Social Media, Anchoring, Event Management, and PR & Outreach — so we welcome students from any branch or year. You don't need prior medical knowledge; basic interest in your chosen team and a willingness to show up and contribute is enough.",
+      tag: 'Open to All Branches',
     },
     {
       idx: '03',
-      category: 'CORE TECH STACK',
+      category: 'RECRUITMENT',
       icon: Cpu,
       iconBg: 'bg-[var(--accent-lavender)]',
-      q: 'What technologies and frameworks does the club use?',
-      a: 'Our technical teams work with Python, PyTorch, TensorFlow, and MONAI for medical machine learning; C++, Arduino, FreeRTOS, and ESP32 for wearable bio-sensors; PostgreSQL, FHIR/HL7, and Supabase for clinical database architectures; and React, Tailwind, and React Native for clinical dashboard interfaces.',
-      tag: 'Full-Stack Clinical Engineering',
+      q: 'How and when does recruitment happen?',
+      a: 'Recruitments usually open once or twice a year, announced on our official Instagram (@healthtech_vitb) and LinkedIn. The process is simple: fill out the registration form, pick your preferred team(s), and go through a short task or casual interview with the team leads.',
+      tag: 'Form + Short Interview',
     },
     {
       idx: '04',
-      category: 'EVENTS & FLAGSHIPS',
+      category: 'TIME & COMMITMENT',
       icon: Calendar,
       iconBg: 'bg-[var(--accent-amber)]',
-      q: 'How can I participate in events like Run Riot and MedHack?',
-      a: 'Announcements are posted on our official Instagram (@healthtech_vitb) and internal club communication channels. Member recruitments occur at the start of academic semesters, and hackathons/marathons are open to all university students across all departments.',
-      tag: 'Campus-Wide Open Access',
+      q: 'How much time does it take, and will it clash with classes or exams?',
+      a: 'Most weeks only require a couple of hours for team tasks or short meetings, usually scheduled outside class hours. Activity picks up briefly before major events like AdVITya or Run Riot, and we keep things light around CATs and FATs so academics always come first.',
+      tag: 'Flexible Schedule',
     },
     {
       idx: '05',
-      category: 'RESEARCH & PATENTS',
+      category: 'EVENTS & ACTIVITIES',
       icon: Award,
       iconBg: 'bg-[var(--accent-rose)]',
-      q: 'Can members publish research papers and file patents?',
-      a: 'Yes! Our Research & Innovations vertical actively guides students in writing academic papers for IEEE conferences, preparing clinical trial datasets, and submitting provisional patent applications for assistive healthcare devices and biomedical algorithms.',
-      tag: 'IEEE Papers & Intellectual Property',
+      q: 'Can non-members join your events, marathons, and Strava club?',
+      a: 'Definitely. Our events — like Run Riot, awareness seminars, quizzes, and hackathons — are open to all VIT Bhopal students, and anyone can join our Strava club to track runs and fitness activities with the community. Participation certificates are provided for eligible events.',
+      tag: 'Open Campus Events',
     },
   ];
 
