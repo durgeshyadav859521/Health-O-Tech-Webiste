@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Users, Activity, ChevronDown, Sparkles } from 'lucide-react';
@@ -6,6 +6,14 @@ import { smoothScrollTo } from '../../lib/utils';
 
 export default function HeroSection() {
   const canvasRef = useRef(null);
+  const videoRef = useRef(null);
+  const [videoReady, setVideoReady] = useState(false);
+
+  useEffect(() => {
+    if (videoRef.current && videoRef.current.readyState >= 2) {
+      setVideoReady(true);
+    }
+  }, []);
 
   // High-performance Bioluminescent Particle Field (36 particles) with High-DPI support
   useEffect(() => {
@@ -100,13 +108,16 @@ export default function HeroSection() {
       {/* 8-second Looping DNA Video Background */}
       <div className="absolute inset-0 z-0 overflow-hidden">
         <video
+          ref={videoRef}
           autoPlay
           loop
           muted
           playsInline
           preload="auto"
-          poster="/banner.jpg"
-          className="w-full h-full object-cover opacity-20 filter saturate-125 contrast-110 scale-105"
+          onLoadedData={() => setVideoReady(true)}
+          className={`w-full h-full object-cover filter saturate-125 contrast-110 scale-105 transition-opacity duration-700 ease-out ${
+            videoReady ? 'opacity-20' : 'opacity-0'
+          }`}
         >
           <source src="/dna.mp4" type="video/mp4" />
         </video>
