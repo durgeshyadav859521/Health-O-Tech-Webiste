@@ -1,6 +1,15 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Award, BookOpen, Mail, MapPin, Quote, Sparkles, UserCheck } from 'lucide-react';
+import {
+  Award,
+  BookOpen,
+  Briefcase,
+  GraduationCap,
+  Mail,
+  MapPin,
+  Quote,
+  UserCheck,
+} from 'lucide-react';
 
 export default function FacultyProfile({ faculty, index = 0 }) {
   const [imageError, setImageError] = useState(false);
@@ -29,7 +38,7 @@ export default function FacultyProfile({ faculty, index = 0 }) {
       />
 
       <div className="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-start pt-2">
-        {/* Left Column: Profile Photo + Quick Identity */}
+        {/* Left Column: Profile Photo + Name/School + Contact Pills */}
         <div className="md:col-span-4 flex flex-col items-center md:items-start">
           <div className="relative w-full max-w-[260px] aspect-[4/4.3] rounded-2xl overflow-hidden border-2 border-[#141414] shadow-[4px_4px_0px_#141414] bg-[var(--bg)]">
             {faculty.photoUrl && !imageError ? (
@@ -53,15 +62,20 @@ export default function FacultyProfile({ faculty, index = 0 }) {
                 </span>
               </div>
             )}
-
-            {/* Serial Badge Overlay */}
-            <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white border-2 border-[#141414] shadow-[2px_2px_0px_#141414] font-display font-extrabold text-xs tabular-nums text-[#141414]">
-              {faculty.serial}
-            </div>
           </div>
 
-          {/* Contact & Location Chips under Photo */}
-          <div className="w-full max-w-[260px] mt-4 flex flex-col gap-2">
+          {/* Name & Short School Code under Image */}
+          <div className="w-full max-w-[260px] mt-4 text-center md:text-left">
+            <h2 className="font-display font-extrabold text-xl sm:text-2xl text-[#141414] tracking-[-0.02em] leading-tight">
+              {faculty.name}
+            </h2>
+            <p className="font-sans-body text-xs font-bold text-[var(--text-muted)] mt-1">
+              {faculty.schoolCode || faculty.department} • {faculty.institution}
+            </p>
+          </div>
+
+          {/* Contact & Location Chips under Name */}
+          <div className="w-full max-w-[260px] mt-3.5 flex flex-col gap-2">
             <a
               href={`mailto:${faculty.email}`}
               className={`w-full flex items-center justify-center gap-2 px-4 py-2.5 nb-pill ${faculty.accentBg} text-[#141414] font-sans-body font-bold text-xs nb-interactive-sm`}
@@ -77,30 +91,22 @@ export default function FacultyProfile({ faculty, index = 0 }) {
           </div>
         </div>
 
-        {/* Right Column: Faculty Details */}
+        {/* Right Column: Structured Faculty Details */}
         <div className="md:col-span-8 flex flex-col justify-between h-full">
           <div>
             {/* Badges Row */}
-            <div className="flex flex-wrap items-center gap-2 mb-3">
+            <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 mb-5">
               <span
-                className={`inline-flex items-center gap-1.5 px-3 py-1 nb-badge ${faculty.accentBg} font-sans-body font-extrabold text-[11px] uppercase tracking-wider text-[#141414]`}
+                className={`inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 nb-badge ${faculty.accentBg} font-sans-body font-extrabold text-xs sm:text-[13px] uppercase tracking-wider text-[#141414] whitespace-nowrap`}
               >
-                <UserCheck className="w-3.5 h-3.5" />
+                <UserCheck className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
                 {faculty.role}
               </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--bg)] border-2 border-[#141414] font-sans-body font-bold text-[11px] uppercase tracking-wider text-[#141414]">
-                <Award className="w-3.5 h-3.5" />
+              <span className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-full bg-[var(--bg)] border-2 border-[#141414] font-sans-body font-bold text-xs sm:text-[13px] uppercase tracking-wider text-[#141414] whitespace-nowrap">
+                <Award className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
                 {faculty.designation}
               </span>
             </div>
-
-            {/* Name & Department */}
-            <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-[#141414] tracking-[-0.02em] mb-1">
-              {faculty.name}
-            </h2>
-            <p className="font-sans-body text-xs sm:text-sm font-bold text-[var(--text-muted)] mb-5">
-              {faculty.department} • {faculty.institution}
-            </p>
 
             {/* Quote Callout */}
             {faculty.quote && (
@@ -111,42 +117,68 @@ export default function FacultyProfile({ faculty, index = 0 }) {
                   <Quote className="w-4 h-4 text-[#141414]" />
                 </div>
                 <p className="font-sans-body text-xs sm:text-sm font-semibold italic text-[#141414] leading-relaxed">
-                  "{faculty.quote}"
+                  &ldquo;{faculty.quote}&rdquo;
                 </p>
               </div>
             )}
 
-            {/* About / Bio */}
-            <div className="mb-6">
-              <div className="flex items-center gap-2 mb-2">
-                <BookOpen className="w-4 h-4 text-[#141414]" />
-                <h3 className="font-display font-extrabold text-xs uppercase tracking-wider text-[#141414]">
-                  Advisory & Mentorship Profile
-                </h3>
+            {/* Overview */}
+            {faculty.summary && (
+              <div className="mb-5">
+                <div className="flex items-center gap-2 mb-2">
+                  <BookOpen className="w-4 h-4 text-[#141414]" />
+                  <h3 className="font-display font-extrabold text-[13px] sm:text-sm uppercase tracking-wider text-[#141414]">
+                    Profile Summary
+                  </h3>
+                </div>
+                <p className="font-sans-body text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
+                  {faculty.summary}
+                </p>
               </div>
-              <p className="font-sans-body text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
-                {faculty.about}
-              </p>
-            </div>
-          </div>
+            )}
 
-          {/* Research & Mentorship Focus Tags */}
-          <div className="pt-4 border-t-2 border-[#141414]/15 flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap gap-1.5">
-              {faculty.focusAreas.map((area) => (
-                <span
-                  key={area}
-                  className={`font-sans-body font-bold text-[11px] px-3 py-1 rounded-full border border-[#141414] text-[#141414] ${faculty.tagBg}`}
-                >
-                  {area}
-                </span>
-              ))}
+            {/* Structured Education & Highlights Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {/* Education */}
+              {faculty.education && faculty.education.length > 0 && (
+                <div className="p-3.5 rounded-2xl bg-[var(--bg)] border-2 border-[#141414]">
+                  <div className="flex items-center gap-1.5 mb-2">
+                    <GraduationCap className="w-4 h-4 text-[#141414]" />
+                    <h4 className="font-display font-extrabold text-[11px] uppercase tracking-wider text-[#141414]">
+                      Education
+                    </h4>
+                  </div>
+                  <ul className="space-y-1.5">
+                    {faculty.education.map((edu) => (
+                      <li key={`${edu.degree}-${edu.institution}`} className="font-sans-body text-xs text-[#141414] leading-snug">
+                        <span className="font-extrabold">{edu.degree}</span>{' '}
+                        <span className="text-[var(--text-muted)]">— {edu.institution}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {/* Research & Highlights */}
+              {faculty.highlights && faculty.highlights.length > 0 && (
+                <div className="p-3.5 rounded-2xl bg-[var(--bg)] border-2 border-[#141414]">
+                  <div className="flex items-center gap-1.5 mb-2">
+                    <Briefcase className="w-4 h-4 text-[#141414]" />
+                    <h4 className="font-display font-extrabold text-[11px] uppercase tracking-wider text-[#141414]">
+                      Research &amp; Highlights
+                    </h4>
+                  </div>
+                  <ul className="space-y-1.5 list-disc list-inside">
+                    {faculty.highlights.map((point) => (
+                      <li key={point} className="font-sans-body text-xs text-[var(--text-muted)] leading-snug">
+                        {point}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </div>
 
-            <span className="inline-flex items-center gap-1 font-sans-body font-bold text-[10px] uppercase tracking-wider text-[#141414] px-2.5 py-1 rounded-full bg-[var(--bg)] border border-[#141414]">
-              <Sparkles className="w-3 h-3" />
-              HOT Faculty Mentor
-            </span>
           </div>
         </div>
       </div>

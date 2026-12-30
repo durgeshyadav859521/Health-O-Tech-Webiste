@@ -1,11 +1,11 @@
 export const FACULTY_COORDINATORS = [
   {
     id: 'dr-ashok-patel',
-    serial: '01',
     name: 'Dr. Ashok Patel',
     gender: 'Male',
     designation: 'Assistant Professor Senior',
     role: 'Faculty Coordinator',
+    schoolCode: 'SCOPE',
     department: 'School of Computing Science and Engineering (SCOPE)',
     institution: 'VIT Bhopal University',
     email: 'ashok.patel@vitbhopal.ac.in',
@@ -14,8 +14,19 @@ export const FACULTY_COORDINATORS = [
     tagBg: 'bg-[var(--accent-mint)]/35',
     photoUrl: '/faculty/dr-ashok-patel.png',
     quote: '',
-    about:
-      'Dr. Ashok Kumar Patel is an Assistant Professor in the School of Computing Science and Engineering at VIT Bhopal University. He has previously served as a faculty member at C. V. Raman Global University, Bhubaneswar, and KL University, Vijayawada. He received his Ph.D. degree from the National Institute of Technology (NIT), Rourkela, M.Tech. degree from NIT Raipur, and B.E. degree from Government Engineering College (GEC), Bilaspur. His research primarily focuses on computer vision and image processing, with particular emphasis on addressing the grade estimation problem using computer vision techniques. His doctoral research involved developing computational approaches for automated grade estimation. His research work has been published in various journals and presented at national and international conferences. Dr. Patel is actively associated with professional organizations and is a member of the Association for Computing Machinery (ACM), the Indian Unit for Pattern Recognition and Artificial Intelligence (IUPRAI), and the Institution of Engineers (India) (IEI). His academic and research interests include computer vision, image processing, pattern recognition, and artificial intelligence, with an emphasis on developing intelligent and automated solutions to real-world problems.',
+    summary:
+      'Dr. Ashok Kumar Patel is an Assistant Professor in the School of Computing Science and Engineering at VIT Bhopal University, with expertise spanning computer vision, image processing, pattern recognition, and artificial intelligence. He previously served as a faculty member at C. V. Raman Global University, Bhubaneswar, and KL University, Vijayawada.',
+    education: [
+      { degree: 'Ph.D.', institution: 'NIT Rourkela' },
+      { degree: 'M.Tech.', institution: 'NIT Raipur' },
+      { degree: 'B.E.', institution: 'GEC Bilaspur' },
+    ],
+    highlights: [
+      'Doctoral research focused on computational approaches for automated grade estimation using computer vision.',
+      'Published in journals and presented at national and international conferences.',
+      'Focuses on building intelligent, automated solutions for real-world problems.',
+    ],
+    affiliations: ['ACM', 'IUPRAI', 'IEI'],
     focusAreas: [
       'Computer Vision',
       'Image Processing',
@@ -25,11 +36,11 @@ export const FACULTY_COORDINATORS = [
   },
   {
     id: 'dr-abha-trivedi',
-    serial: '02',
     name: 'Dr. Abha Trivedi',
     gender: 'Female',
     designation: 'Assistant Professor Senior',
     role: 'Faculty Coordinator',
+    schoolCode: 'SCAI',
     department:
       'School of Computing Science, Engineering and Artificial Intelligence (SCAI)',
     institution: 'VIT Bhopal University',
@@ -39,8 +50,26 @@ export const FACULTY_COORDINATORS = [
     tagBg: 'bg-[var(--accent-lavender)]/35',
     photoUrl: '/faculty/dr-abha-trivedi.png',
     quote: '',
-    about:
-      "Dr. Abha Trivedi is Program Chair of the Bachelor of Health Informatics (BHI) and Assistant Professor (Senior Grade 1) at SCAI, VIT Bhopal University. She has more than five years of experience since her Ph.D. Her main areas of expertise are Agent-Based Modeling and Simulation, GIS, pedestrian behaviour, and crowd dynamics. She holds a Ph.D. from MNNIT Prayagraj and an M.Tech. in CSE from Rajiv Gandhi University, Itanagar, where she topped her batch and received the Chancellor's Gold Medal and a Gold Medal. She also earned a B.Sc. (Hons) and an MCA from Bundelkhand University, Jhansi. Her research uses simulation and spatial technologies to study human movement and crowd safety. She works with AnyLogic, NetLogo, QGIS, and Google Earth. For Kumbh Mela 2019, she worked with the NCR Railway and Police Departments on simulation-based crowd-management projects. She has published her research in SCIE- and Scopus-indexed journals and at international conferences. In 2024 she completed the UGC MM-TTP NEP 2020 Orientation Programme with Grade A. She holds Wipro TalentNext Database Solutions Expert (2025) and NPTEL Elite (2026) certifications.",
+    summary:
+      'Dr. Abha Trivedi is Program Chair of the Bachelor of Health Informatics (BHI) and Assistant Professor (Senior Grade 1) at SCAI, VIT Bhopal University, with over five years of post-Ph.D. experience. Her work specializes in agent-based modeling and simulation, crowd modeling, pedestrian behaviour analysis, and geographic information systems (GIS).',
+    education: [
+      { degree: 'Ph.D.', institution: 'MNNIT Prayagraj' },
+      {
+        degree: 'M.Tech. (CSE)',
+        institution: "Rajiv Gandhi University, Itanagar — Chancellor's Gold Medal",
+      },
+      { degree: 'B.Sc. (Hons) & MCA', institution: 'Bundelkhand University, Jhansi' },
+    ],
+    highlights: [
+      'Uses simulation and spatial tech (AnyLogic, NetLogo, QGIS, Google Earth) to study human movement and crowd safety.',
+      'Collaborated with NCR Railway & Police on simulation-based crowd management for Kumbh Mela 2019.',
+      'Published in SCIE- and Scopus-indexed journals and international conferences.',
+    ],
+    affiliations: [
+      'UGC MM-TTP NEP 2020 (Grade A, 2024)',
+      'Wipro TalentNext DB Expert (2025)',
+      'NPTEL Elite (2026)',
+    ],
     focusAreas: [
       'Agent-Based Modeling & Simulation',
       'Crowd Modeling',
